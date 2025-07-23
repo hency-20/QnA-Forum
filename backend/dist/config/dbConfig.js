@@ -5,7 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const sequelize_typescript_1 = require("sequelize-typescript");
 const config_1 = __importDefault(require("./config"));
-const model_1 = require("../model");
+const model_1 = require("@/model");
 const dbConfig = config_1.default.development;
 const sequelize = new sequelize_typescript_1.Sequelize(dbConfig.database, dbConfig.username, dbConfig.password, {
     host: dbConfig.host,

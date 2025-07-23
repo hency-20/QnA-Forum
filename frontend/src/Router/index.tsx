@@ -44,7 +44,11 @@ export const RoutesArray: RouteObject[] = applySuspense([
       routeObj['element'] = (
         <UnAuthenticateRoute>{route.element}</UnAuthenticateRoute>
       );
-    }
+    }else {
+  routeObj.element = (
+    <ErrorBoundary>{route.element}</ErrorBoundary>
+  );
+}
 
     return routeObj;
   })

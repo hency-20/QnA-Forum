@@ -1,7 +1,9 @@
 import express from "express";
+import authRoutes from "@/modules/auth/auth.route"
 
 const app = express();
 
 app.use(express.json());
+app.use("/api", authRoutes);
 
 export default app;

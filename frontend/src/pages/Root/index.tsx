@@ -1,13 +1,9 @@
 import React from 'react'
+// import SectionLoader from '../../common/Loader/SectionLoader'
 
-const index = () => {
-  return (
-    <div>
-       <h1 className="text-3xl font-bold underline text-blue-500">
-              Hello world!
-            </h1>
-    </div>
-  )
+const Root = () => {
+
+  return <h1>hjfg</h1>
 }
 
-export default index
+export default Root;

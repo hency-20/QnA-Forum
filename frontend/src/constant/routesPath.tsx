@@ -11,7 +11,7 @@ export type RoutesType = {
     headerName?: string;
     routeType: 'public' | 'authenticate' | 'un-authenticate';
     element: RouteObject['element'];
-    
+
   };
 }
 

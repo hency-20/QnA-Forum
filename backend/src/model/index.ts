@@ -17,7 +17,9 @@ fs.readdirSync(modelsDir)
    
 
     Object.keys(modelModule).forEach((exported) => {
-      models.push(modelModule[exported]);
+       const model = modelModule[exported];
+      models.push(model);
+      console.log(`Loaded model: ${model.name}`);
     });
   });
  
