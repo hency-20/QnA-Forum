@@ -1,5 +1,5 @@
 import {
-    BelongsTo,
+  BelongsTo,
   Column,
   DataType,
   Default,
@@ -9,6 +9,8 @@ import {
   Table,
 } from "sequelize-typescript";
 import { User } from "./User.model";
+import { Question } from "./Question.model";
+import { Answer } from "./Answer.model";
 
 @Table({
   tableName: "comments",
@@ -22,13 +24,41 @@ export class Comment extends Model {
   @Column(DataType.UUID)
   id!: string;
 
-    @ForeignKey(() => User)
-    @Column({
-      type : DataType.UUID,
-      allowNull: false
-    })
-    user_id!: string;
+  @ForeignKey(() => User)
+  @Column({
+    type: DataType.UUID,
+    allowNull: false,
+  })
+  user_id!: string;
 
-     @BelongsTo(() => User)
-      user!: User;
+  @Column({
+    type: DataType.UUID,
+    allowNull: false,
+  })
+  comment_id!: string;
+
+  @Column({
+    type: DataType.STRING,
+  })
+  comment_type!: "question" | "answer";
+
+  @Column({
+    type: DataType.TEXT,
+  })
+  content!: string;
+
+  @BelongsTo(() => Question, {
+    foreignKey: "comment_id",
+    constraints: false,
+  })
+  question?: Question;
+
+  @BelongsTo(() => Answer, {
+    foreignKey: "comment_id",
+    constraints: false,
+  })
+  answer?: Answer;
+
+  @BelongsTo(() => User)
+  user!: User;
 }

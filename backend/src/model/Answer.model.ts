@@ -1,7 +1,18 @@
-import { BelongsTo, Column, DataType, Default, ForeignKey, Model, PrimaryKey, Table } from "sequelize-typescript";
+import {
+  BelongsTo,
+  Column,
+  DataType,
+  Default,
+  ForeignKey,
+  HasMany,
+  Model,
+  PrimaryKey,
+  Table,
+} from "sequelize-typescript";
 import { User } from "./User.model";
 import { Question } from "./Question.model";
-
+import { Comment } from "./Comment.model";
+import { Vote } from "./Vote.model";
 
 @Table({
   tableName: "answers",
@@ -9,27 +20,25 @@ import { Question } from "./Question.model";
   paranoid: true,
   underscored: true,
 })
-export class Answer extends Model{
-@PrimaryKey
+export class Answer extends Model {
+  @PrimaryKey
   @Default(DataType.UUIDV4)
   @Column(DataType.UUID)
   id!: string;
 
   @ForeignKey(() => User)
   @Column({
-    type : DataType.UUID,
-    allowNull: false
+    type: DataType.UUID,
+    allowNull: false,
   })
   user_id!: string;
 
-
   @ForeignKey(() => Question)
   @Column({
-    type : DataType.UUID,
-    allowNull: false
+    type: DataType.UUID,
+    allowNull: false,
   })
   question_id!: string;
-  
 
   @Column({
     type: DataType.TEXT,
@@ -41,5 +50,19 @@ export class Answer extends Model{
   user!: User;
 
   @BelongsTo(() => Question)
-  question!: Question
+  question!: Question;
+
+  @HasMany(() => Comment, {
+    foreignKey: "comment_id",
+    scope: { comment_type: "answer" },
+    constraints: false,
+  })
+  comments?: Comment[];
+
+      @HasMany(() => Vote,{
+      foreignKey: "votable_id",
+      scope: {votable_type: "answer"},
+      constraints: false
+    })
+    votes?: Vote[];
 }

@@ -18,7 +18,7 @@ const Button = ({
   return (
     <button
       className={clsx(
-        'flex items-center text-white bg-blue-600 hover:opacity-85 font-medium rounded-lg text-sm px-5 py-2.5 cursor-pointer',
+        'flex justify-center items-center text-white bg-blue-600 hover:opacity-85 font-medium rounded-lg text-sm px-5 py-2.5 cursor-pointer',
         className,
         { 'opacity-85 cursor-not-allowed': disabled }
       )}

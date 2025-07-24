@@ -15,6 +15,7 @@ const Role_model_1 = require("@/model/Role.model");
 const Profile_model_1 = require("./Profile.model");
 const Question_model_1 = require("./Question.model");
 const Answer_model_1 = require("./Answer.model");
+const Comment_model_1 = require("./Comment.model");
 let User = class User extends sequelize_typescript_1.Model {
 };
 exports.User = User;
@@ -78,6 +79,10 @@ __decorate([
     (0, sequelize_typescript_1.HasMany)(() => Answer_model_1.Answer),
     __metadata("design:type", Array)
 ], User.prototype, "answers", void 0);
+__decorate([
+    (0, sequelize_typescript_1.HasMany)(() => Comment_model_1.Comment),
+    __metadata("design:type", Array)
+], User.prototype, "comments", void 0);
 exports.User = User = __decorate([
     (0, sequelize_typescript_1.Table)({
         tableName: "users",

@@ -17,6 +17,8 @@ fs_1.default.readdirSync(modelsDir)
     const modelPath = path_1.default.join(modelsDir, file);
     const modelModule = require(modelPath);
     Object.keys(modelModule).forEach((exported) => {
-        models.push(modelModule[exported]);
+        const model = modelModule[exported];
+        models.push(model);
+        console.log(`Loaded model: ${model.name}`);
     });
 });

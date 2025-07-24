@@ -2,11 +2,15 @@ import { lazy } from 'react';
 import { type RouteObject } from 'react-router-dom';
 
 const Root = lazy(() => import('../pages/Root'));
+const Register = lazy(() => import('../pages/Register'));
+const Login  =  lazy(() => import('../pages/Login'));
 
 
 export type RoutesType = {
   [key in
-    | 'DEFAULT']: {
+    | 'DEFAULT'
+  | 'REGISTER'
+| 'LOGIN']: {
     path: string;
     headerName?: string;
     routeType: 'public' | 'authenticate' | 'un-authenticate';
@@ -22,5 +26,16 @@ export const ROUTES: RoutesType = {
     routeType: 'public',
     element: <Root />
   },
+   REGISTER: {
+    path: '/register',
+    routeType: 'un-authenticate',
+    element: <Register />
+  },
+  LOGIN: {
+     path: '/login',
+    routeType: 'un-authenticate',
+    element: <Login />
+  }
+
  
 } as const;

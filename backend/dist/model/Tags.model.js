@@ -11,7 +11,8 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Tag = void 0;
 const sequelize_typescript_1 = require("sequelize-typescript");
-const User_model_1 = require("@/model/User.model");
+const QuestionTag_model_1 = require("./QuestionTag.model");
+const Question_model_1 = require("./Question.model");
 let Tag = class Tag extends sequelize_typescript_1.Model {
 };
 exports.Tag = Tag;
@@ -29,9 +30,9 @@ __decorate([
     __metadata("design:type", String)
 ], Tag.prototype, "name", void 0);
 __decorate([
-    (0, sequelize_typescript_1.HasMany)(() => User_model_1.User),
+    (0, sequelize_typescript_1.BelongsToMany)(() => Question_model_1.Question, () => QuestionTag_model_1.QuestionTag),
     __metadata("design:type", Array)
-], Tag.prototype, "users", void 0);
+], Tag.prototype, "questions", void 0);
 exports.Tag = Tag = __decorate([
     (0, sequelize_typescript_1.Table)({
         tableName: "tags",

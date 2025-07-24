@@ -1,9 +1,23 @@
-import React from 'react'
-// import SectionLoader from '../../common/Loader/SectionLoader'
+import React, { useEffect } from 'react'
+import { ROUTES } from '../../constant/routesPath';
+ import SectionLoader from '../../common/Loader/SectionLoader'
+import { useNavigate } from 'react-router-dom';
 
 const Root = () => {
 
-  return <h1>hjfg</h1>
+   const navigate = useNavigate();
+ 
+
+  const redirect = () => {
+   
+    return navigate(ROUTES.REGISTER.path);
+  };
+
+  useEffect(() => {
+    redirect();
+  }, []);
+
+  return <SectionLoader />;
 }
 
 export default Root;

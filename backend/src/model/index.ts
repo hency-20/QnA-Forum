@@ -14,7 +14,6 @@ fs.readdirSync(modelsDir)
   .forEach((file) => {
     const modelPath = path.join(modelsDir, file);
     const modelModule = require(modelPath);
-   
 
     Object.keys(modelModule).forEach((exported) => {
        const model = modelModule[exported];

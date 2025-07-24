@@ -19,6 +19,7 @@ class AuthController {
         return __awaiter(this, void 0, void 0, function* () {
             try {
                 const result = yield auth_service_1.default.signup(req.body);
+                console.log(result);
                 (0, response_1.successResponse)(res, result, "User Created Successfully");
             }
             catch (error) {

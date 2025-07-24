@@ -17,13 +17,15 @@ const dotenv_1 = __importDefault(require("dotenv"));
 const app_1 = __importDefault(require("./app"));
 const dbConfig_1 = __importDefault(require("@/config/dbConfig"));
 const logger_1 = require("@/utils/logger");
+const cors_1 = __importDefault(require("cors"));
 dotenv_1.default.config();
 const PORT = process.env.PORT || 5000;
+app_1.default.use((0, cors_1.default)({ origin: "http://localhost:5173", credentials: true }));
 (() => __awaiter(void 0, void 0, void 0, function* () {
     try {
         yield dbConfig_1.default.sync();
         app_1.default.listen(PORT, () => {
-            logger_1.logger.info(`server started at http://localhost:${PORT}`);
+            // logger.info(`server started at http://localhost:${PORT}`); 
         });
     }
     catch (err) {
