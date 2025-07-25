@@ -6,7 +6,7 @@ import { logger } from "@/utils/logger";
 
 dotenv.config();
 const PORT = process.env.PORT || 5000;
-
+  
 (async () => {
   try {
     await sequelize.sync();

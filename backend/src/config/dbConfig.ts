@@ -1,5 +1,5 @@
 import { Sequelize } from "sequelize-typescript";
-import config from "./config";
+import config from "@/config/config";
 import { models } from "@/model";
 
 const dbConfig = config.development;
@@ -20,6 +20,7 @@ const sequelize = new Sequelize(
     models,
   }
 );
+console.log(sequelize.models, "models");
 
 sequelize.authenticate()
   .then(() => {

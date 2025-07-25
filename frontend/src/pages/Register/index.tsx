@@ -1,13 +1,14 @@
 import React from "react";
 import { useForm } from "react-hook-form";
-import Input from "../../common/Input";
-import PasswordInput from "../../common/Input/PasswordInput";
-import Button from "../../common/Button";
-import type { Signup } from "../../types";
-import { signupUser } from "../../api/user.api";
-import { useNavigate } from "react-router-dom";
-import { ROUTES } from "../../constant/routesPath";
-
+import Input from "@/common/Input/index";
+import PasswordInput from "@/common/Input/PasswordInput";
+import Button from "@/common/Button";
+import type { Signup } from "@/types";
+import { signupUser } from "@/api/user.api";
+import { Link, useNavigate } from "react-router-dom";
+import { ROUTES } from "@/constant/routesPath";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { signupSchema } from "@/schema/signUpSchema";
 
 const Register = () => {
      const navigate = useNavigate();
@@ -15,9 +16,7 @@ const Register = () => {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<Signup>();
-
-  
+  } = useForm<Signup>({resolver: yupResolver(signupSchema)});
 
   const onSubmit = async(data: Signup) => {
     try {
@@ -66,6 +65,16 @@ const Register = () => {
       <Button type="submit" className="w-full">
         Register
       </Button>
+
+      <p className="mt-4 text-center text-sm text-gray-600">
+    Already have an account?{" "}
+    <Link
+      to={ROUTES.LOGIN.path}
+      className="text-blue-500 hover:underline font-medium"
+    >
+      Login
+    </Link>
+  </p>
     </form>
     </div>
   

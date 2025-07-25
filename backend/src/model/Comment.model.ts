@@ -8,9 +8,9 @@ import {
   PrimaryKey,
   Table,
 } from "sequelize-typescript";
-import { User } from "./User.model";
-import { Question } from "./Question.model";
-import { Answer } from "./Answer.model";
+import { User } from "@/model/User.model";
+import { Question } from "@/model/Question.model";
+import { Answer } from "@/model/Answer.model";
 
 @Table({
   tableName: "comments",

@@ -6,7 +6,7 @@ import userReducer from './ducks/user';
 const persistConfig = {
   key: "demo",
   storage,
-  whitelist: ["person"],
+  whitelist: ["user"],
 };
 
 const rootReducer = combineReducers({

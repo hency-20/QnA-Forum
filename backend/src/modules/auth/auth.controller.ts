@@ -1,11 +1,10 @@
 import { Request, Response } from "express";
-import authService from "./auth.service";
+import authService from "@/modules/auth/auth.service";
 import { errorResponse, successResponse } from "@/utils/response";
 class AuthController {
   async signup(req: Request, res: Response) {
     try {
       const result = await authService.signup(req.body);
-      console.log(result);
 
       successResponse(res, result, "User Created Successfully");
     } catch (error) {
@@ -25,6 +24,8 @@ class AuthController {
       });
 
       const { token, ...userWithoutToken } = result;
+   
+      
       successResponse(res, userWithoutToken, "User login Successfully");
     } catch (error) {
       errorResponse(res, error, "Invalid Credential");

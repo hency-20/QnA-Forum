@@ -1,5 +1,5 @@
 import { Login, User } from "@/modules/auth/auth.type";
-import authRepository from "./auth.repository";
+import authRepository from "@/modules/auth/auth.repository";
 import sequelize from "@/config/dbConfig";
 import { comparePassword, generateToken, hashPassword } from "@/utils";
 import { Role } from "@/model/Role.model";
@@ -49,12 +49,16 @@ class AuthService {
     const user = await authRepository.findByEmail(data.email, {
       include: [{ model: Role, attributes: ["name"] }],
     });
+  
+    
     if (!user) {
       throw new Error("User not found");
     }
 
-    const match = comparePassword(data.password, user.password);
-    if (!match) throw new Error("Invalid credentials");
+    const match = await comparePassword(data.password, user.password);
+    if (!match) {
+      throw new Error("Invalid credentials");
+    }
 
     const token = await generateToken({
       id: user.id,

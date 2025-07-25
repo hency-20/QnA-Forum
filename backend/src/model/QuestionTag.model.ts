@@ -7,8 +7,8 @@ import {
   PrimaryKey,
   Table,
 } from "sequelize-typescript";
-import { Question } from "./Question.model";
-import { Tag } from "./Tags.model";
+import { Question } from "@/model/Question.model";
+import { Tag } from "@/model/Tags.model";
 
 @Table({
   tableName: "question_tags",

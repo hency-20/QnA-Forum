@@ -8,8 +8,8 @@ import {
   HasMany,
   BelongsToMany,
 } from "sequelize-typescript";
-import { QuestionTag } from "./QuestionTag.model";
-import { Question } from "./Question.model";
+import { QuestionTag } from "@/model/QuestionTag.model";
+import { Question } from "@/model/Question.model";
 
 @Table({
   tableName: "tags",
@@ -26,6 +26,7 @@ export class Tag extends Model {
   @Column({
     type: DataType.STRING,
     allowNull: false,
+    unique: true
   })
   name!: string;
 

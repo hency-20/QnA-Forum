@@ -13,6 +13,8 @@ export const authenticate = (req: CustomRequest, res: Response, next: NextFuncti
     if (typeof decoded === "string") {
       return res.status(401).json({ message: "Invalid token payload" });
     }
+   
+    
      req.user = {
       id: decoded.id,
       name: decoded.name,

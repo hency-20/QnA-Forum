@@ -9,10 +9,10 @@ import {
   PrimaryKey,
   Table,
 } from "sequelize-typescript";
-import { User } from "./User.model";
-import { Question } from "./Question.model";
-import { Comment } from "./Comment.model";
-import { Vote } from "./Vote.model";
+import { User } from "@/model/User.model";
+import { Question } from "@/model/Question.model";
+import { Comment } from "@/model/Comment.model";
+import { Vote } from "@/model/Vote.model";
 
 @Table({
   tableName: "answers",

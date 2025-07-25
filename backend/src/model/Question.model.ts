@@ -1,10 +1,20 @@
-import { BelongsTo, BelongsToMany, Column, DataType, Default, ForeignKey, HasMany, Model, PrimaryKey, Table } from "sequelize-typescript";
-import { User } from "./User.model";
-import { QuestionTag } from "./QuestionTag.model";
-import { Tag } from "./Tags.model";
-import { Comment } from "./Comment.model";
-import { Vote } from "./Vote.model";
-
+import {
+  BelongsTo,
+  BelongsToMany,
+  Column,
+  DataType,
+  Default,
+  ForeignKey,
+  HasMany,
+  Model,
+  PrimaryKey,
+  Table,
+} from "sequelize-typescript";
+import { User } from "@/model/User.model";
+import { QuestionTag } from "@/model/QuestionTag.model";
+import { Tag } from "@/model/Tags.model";
+import { Comment } from "@/model/Comment.model";
+import { Vote } from "@/model/Vote.model";
 
 @Table({
   tableName: "questions",
@@ -12,16 +22,16 @@ import { Vote } from "./Vote.model";
   paranoid: true,
   underscored: true,
 })
-export class Question extends Model{
-@PrimaryKey
+export class Question extends Model {
+  @PrimaryKey
   @Default(DataType.UUIDV4)
   @Column(DataType.UUID)
   id!: string;
 
   @ForeignKey(() => User)
   @Column({
-    type : DataType.UUID,
-    allowNull: false
+    type: DataType.UUID,
+    allowNull: false,
   })
   user_id!: string;
 
@@ -37,23 +47,29 @@ export class Question extends Model{
   })
   description!: string;
 
+  @Default(false)
+  @Column({
+    type: DataType.BOOLEAN,
+  })
+  is_closed!: boolean;
+
   @BelongsTo(() => User)
   user!: User;
 
   @BelongsToMany(() => Tag, () => QuestionTag)
   tags!: Tag[];
 
-  @HasMany(() => Comment,{
+  @HasMany(() => Comment, {
     foreignKey: "comment_id",
-    scope: {comment_type: "question"},
-    constraints: false
+    scope: { comment_type: "question" },
+    constraints: false,
   })
   comments?: Comment[];
 
-    @HasMany(() => Vote,{
+  @HasMany(() => Vote, {
     foreignKey: "votable_id",
-    scope: {votable_type: "question"},
-    constraints: false
+    scope: { votable_type: "question" },
+    constraints: false,
   })
   votes?: Vote[];
 }

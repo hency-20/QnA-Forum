@@ -1,24 +1,29 @@
 import React from "react";
 import { useForm } from "react-hook-form";
-import type { Login } from "../../types";
-import { loginUser } from "../../api/user.api";
-import Input from "../../common/Input";
-import PasswordInput from "../../common/Input/PasswordInput";
-import Button from "../../common/Button";
-import { dispatchSetUser } from "../../redux/dispatch/user.dispatch";
+import type { Login } from "@/types";
+import { loginUser } from "@/api/user.api";
+import Input from "@/common/Input";
+import PasswordInput from "@/common/Input/PasswordInput";
+import Button from "@/common/Button";
+import { dispatchSetUser } from "@/redux/dispatch/user.dispatch";
+import { loginSchema } from "@/schema/loginSchema";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useNavigate } from "react-router-dom";
+import { ROUTES } from "@/constant/routesPath";
 
 const Login = () => {
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<Login>();
+  } = useForm<Login>({ resolver: yupResolver(loginSchema)});
 
   const onSubmit = async (data: Login) => {
     try {
       const result = await loginUser(data);
        const { id, name, email, role } = result.data;
-      dispatchSetUser({
+    await  dispatchSetUser({
         id: id,
         name: name,
         email: email,
@@ -26,6 +31,7 @@ const Login = () => {
         isLoggedIn: true,
       });
       console.log("Login Success:", result);
+        navigate(ROUTES.DASHBOARD.path)
     } catch (error) {
       console.error("Login Error:", error);
     }

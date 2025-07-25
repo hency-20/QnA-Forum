@@ -1,12 +1,12 @@
   import Router from './Router';
-  // import { Providers } from './redux/Provider';
+   import { Providers } from './redux/Provider';
   function App() {
     return (
       <>
       
-        {/* <Providers> */}
+        <Providers>
         <Router />
-      {/* </Providers> */}
+      </Providers>
       </>
     );
   }

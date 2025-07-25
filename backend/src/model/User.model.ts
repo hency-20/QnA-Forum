@@ -12,10 +12,10 @@ import {
   HasMany,
 } from "sequelize-typescript";
 import { Role } from "@/model/Role.model";
-import { Profile } from "./Profile.model";
-import { Question } from "./Question.model";
-import { Answer } from "./Answer.model";
-import { Comment } from "./Comment.model";
+import { Profile } from "@/model/Profile.model";
+import { Question } from "@/model/Question.model";
+import { Answer } from "@/model/Answer.model";
+import { Comment } from "@/model/Comment.model";
 
 @Table({
   tableName: "users",

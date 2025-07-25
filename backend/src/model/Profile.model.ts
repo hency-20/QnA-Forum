@@ -1,6 +1,15 @@
-import { BelongsTo, Column, DataType, Default, ForeignKey, Model, PrimaryKey, Table, Unique } from "sequelize-typescript";
-import { User } from "./User.model";
-
+import {
+  BelongsTo,
+  Column,
+  DataType,
+  Default,
+  ForeignKey,
+  Model,
+  PrimaryKey,
+  Table,
+  Unique,
+} from "sequelize-typescript";
+import { User } from "@/model/User.model";
 
 @Table({
   tableName: "user_profile",
@@ -8,8 +17,8 @@ import { User } from "./User.model";
   paranoid: true,
   underscored: true,
 })
-export class Profile extends Model{
-@PrimaryKey
+export class Profile extends Model {
+  @PrimaryKey
   @Default(DataType.UUIDV4)
   @Column(DataType.UUID)
   id!: string;
@@ -24,10 +33,9 @@ export class Profile extends Model{
   })
   bio?: string;
 
-   @Column(DataType.STRING)
+  @Column(DataType.STRING)
   img_url?: string;
 
   @BelongsTo(() => User)
   user!: User;
-
 }
