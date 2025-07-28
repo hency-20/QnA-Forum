@@ -6,9 +6,6 @@ import { ROUTES } from "../../constant/routesPath";
 import { currentUser } from "../../redux/ducks/user";
 
 const AuthenticateRoute: React.FC<PropsWithChildren> = ({ children }) => {
-  console.log(currentUser, "inside authenticate");
-  console.log(useSelector(currentUser));
-  
   
   const { isLoggedIn } = useSelector(currentUser);
 

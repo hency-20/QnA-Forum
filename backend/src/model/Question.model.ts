@@ -15,6 +15,7 @@ import { QuestionTag } from "@/model/QuestionTag.model";
 import { Tag } from "@/model/Tags.model";
 import { Comment } from "@/model/Comment.model";
 import { Vote } from "@/model/Vote.model";
+import { Answer } from "./Answer.model";
 
 @Table({
   tableName: "questions",
@@ -59,6 +60,8 @@ export class Question extends Model {
   @BelongsToMany(() => Tag, () => QuestionTag)
   tags!: Tag[];
 
+  @HasMany(() => Answer)
+  answers?: Answer[];
   @HasMany(() => Comment, {
     foreignKey: "comment_id",
     scope: { comment_type: "question" },

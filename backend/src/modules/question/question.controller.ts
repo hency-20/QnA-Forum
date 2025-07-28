@@ -10,19 +10,40 @@ class QuestionController {
       const userId = req.user?.id;
 
       if (!userId) {
-        return;
+         return errorResponse(res, "Unauthorized", "User not logged in", 401);     
       }
 
       const question = await questionService.createQuestion({
         title,
         description,
         tags,
-        userId,
+        userId, 
       });
 
       successResponse(res, question, "Question Created Successfully");
     } catch (err) {
       errorResponse(res, err, "Something Went worng");
+    }
+  }
+
+  async getAllQuestions(req: CustomRequest, res: Response){
+    try{
+    
+      const questions = await questionService.getAllQuestions();
+      successResponse(res, questions, "Questions fetched successfully!")
+    }catch(error){
+      errorResponse(res, error, "error in fetch questions" )
+    }
+  }
+
+  async getQuestionDetails(req: Request, res: Response){
+    try{
+       const { id } = req.params;
+      const question = await questionService.getQuestionDetails(id);
+      successResponse(res,question,"Question fetched successfully!")
+
+    }catch(error){
+ errorResponse(res, error, "error in fetch question" )
     }
   }
 }

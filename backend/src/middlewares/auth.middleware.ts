@@ -5,6 +5,7 @@ import { CustomRequest } from "@/types/CustomRequest";
 export const authenticate = (req: CustomRequest, res: Response, next: NextFunction) => {
   const token = req.cookies.token;
 
+
   if (!token) return res.status(401).json({ message: "Unauthorized" });
 
   try {

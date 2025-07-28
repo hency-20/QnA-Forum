@@ -21,6 +21,14 @@ class QuestionService {
       throw err;
     }
   }
+
+  async getAllQuestions(){
+    return questionRepository.listAllQuestions();
+  }
+
+  async getQuestionDetails(id: string){
+    return questionRepository.getQuestionDetails(id);
+  }
 }
 
 export default new QuestionService();

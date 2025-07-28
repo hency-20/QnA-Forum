@@ -59,10 +59,10 @@ export class Answer extends Model {
   })
   comments?: Comment[];
 
-      @HasMany(() => Vote,{
-      foreignKey: "votable_id",
-      scope: {votable_type: "answer"},
-      constraints: false
-    })
-    votes?: Vote[];
+  @HasMany(() => Vote, {
+    foreignKey: "votable_id",
+    scope: { votable_type: "answer" },
+    constraints: false,
+  })
+  votes?: Vote[];
 }

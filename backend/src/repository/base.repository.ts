@@ -1,4 +1,4 @@
-import { CreateOptions, ModelStatic } from "sequelize";
+import { CreateOptions, FindOptions, ModelStatic, UpdateOptions } from "sequelize";
 import { Model } from "sequelize-typescript";
 
 export class BaseRepository<T extends Model>{
@@ -12,19 +12,19 @@ export class BaseRepository<T extends Model>{
         return this.model.create(data as any, options);
     }
 
-    async findOne(query: any){
-        return this.model.findOne(query);
+    async findOne(options: FindOptions<T>){
+        return this.model.findOne(options);
     }
 
-    async findAll(query: any){
-        return this.model.findAll(query);
+    async findAll(options: FindOptions<T>){
+        return this.model.findAll(options);
     }
 
-    async update(data:Partial<T>, query: any ){
-        return this.model.update(data, query);
+    async update(data:Partial<T>, options: UpdateOptions<T>){
+        return this.model.update(data, options);
     }
 
-     async findByPk(id: number | string) {
-    return this.model.findByPk(id);
+     async findByPk(id: number | string, options?: FindOptions<T>) {
+    return this.model.findByPk(id, options);
   }
 }

@@ -31,7 +31,7 @@ const Login = () => {
         isLoggedIn: true,
       });
       console.log("Login Success:", result);
-        navigate(ROUTES.DASHBOARD.path)
+        navigate(ROUTES.HOME.path)
     } catch (error) {
       console.error("Login Error:", error);
     }

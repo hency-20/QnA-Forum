@@ -2,7 +2,7 @@ import sequelize from "@/config/dbConfig";
 import { Question } from "@/model/Question.model";
 import { Tag } from "@/model/Tags.model";
 import { BaseRepository } from "@/repository/base.repository";
-import { ModelStatic, Sequelize } from "sequelize";
+import { ModelStatic, Sequelize, Transaction } from "sequelize";
 
 const QuestionModel = sequelize.models.Question as ModelStatic<Question>;
 const TagModel = sequelize.models.Tag as ModelStatic<Tag>;
@@ -17,13 +17,13 @@ class QuestionRepository extends BaseRepository<Question> {
     description: string,
     user_id: string,
     tagNames: string[],
-    transaction: any
+    transaction: Transaction
   ) {
     const question = await this.create(
       { title, description, user_id },
       { transaction }
     );
-const tagRepo = new BaseRepository<Tag>(TagModel);
+    const tagRepo = new BaseRepository<Tag>(TagModel);
     const existingTags = await tagRepo.findAll({
       where: { name: tagNames },
       transaction,
@@ -43,6 +43,61 @@ const tagRepo = new BaseRepository<Tag>(TagModel);
     await question.$set("tags", allTags, { transaction });
 
     return question;
+  }
+
+  async listAllQuestions() {
+    return this.findAll({
+      include: [
+        {
+          model: sequelize.models.Tag,
+          attributes: ["id", "name"],
+          through: {
+            attributes: [],
+          },
+        },
+      ],
+      order: [["created_at", "DESC"]],
+    });
+  }
+
+  async getQuestionDetails(id: string) {
+    return this.findByPk(id, {
+      include: [
+        {
+          model: sequelize.models.User,
+          attributes: ["id", "name"],
+        },
+        {
+          model: sequelize.models.Answer,
+          include: [
+            {
+              model: sequelize.models.User,
+              attributes: ["id", "name"],
+            },
+            {
+              model: sequelize.models.Comment,
+              where: { comment_type: "answer" },
+              required: false,
+            },
+            {
+              model: sequelize.models.Vote,
+              required: false,
+            },
+          ],
+        },
+        {
+          model: sequelize.models.Comment,
+          where: {
+            comment_type: "question",
+          },
+          required: false,
+        },
+        {
+          model: sequelize.models.Tag,
+          through: { attributes: [] },
+        },
+      ],
+    });
   }
 }
 

@@ -1,48 +1,64 @@
-import { lazy } from 'react';
-import { type RouteObject } from 'react-router-dom';
+import { lazy } from "react";
+import { type RouteObject } from "react-router-dom";
 
-const Root = lazy(() => import('../pages/Root'));
-const Register = lazy(() => import('../pages/Register'));
-const Login  =  lazy(() => import('../pages/Login'));
-const Dashboard  =  lazy(() => import('../pages/Dashboard'));
-
+const Root = lazy(() => import("@/pages/Root"));
+const Register = lazy(() => import("@/pages/Register"));
+const Login = lazy(() => import("@/pages/Login"));
+const Home = lazy(() => import("@/pages/Home"));
+const AskQuestion = lazy(() => import("@/pages/AskQuestion"));
+const Questions = lazy(() => import('@/pages/Question'));
+const QuestionData = lazy(() => import('../pages/QuestionDetailPage'))
 
 export type RoutesType = {
-  [key in
-    | 'DEFAULT'
-  | 'REGISTER'
-| 'LOGIN'
-| 'DASHBOARD']: {
+  [key in "DEFAULT" | "REGISTER" | "LOGIN" | "HOME" | 'ASK_QUESTION' 
+    | 'QUESTIONS' | "QUESTIONDATA"]: {
     path: string;
     headerName?: string;
-    routeType: 'public' | 'authenticate' | 'un-authenticate';
-    element: RouteObject['element'];
-
+    routeType: "public" | "authenticate" | "un-authenticate";
+    element: RouteObject["element"];
   };
-}
-
+}& {
+  [key in 'QUESTIONDATA']: {
+    navigatePath: (id: string) => string;
+  };
+};
 
 export const ROUTES: RoutesType = {
   DEFAULT: {
-    path: '/',
-    routeType: 'public',
-    element: <Root />
+    path: "/",
+    routeType: "public",
+    element: <Root />,
   },
-   REGISTER: {
-    path: '/register',
-    routeType: 'un-authenticate',
-    element: <Register />
+  REGISTER: {
+    path: "/register",
+    routeType: "un-authenticate",
+    element: <Register />,
   },
   LOGIN: {
-     path: '/login',
-    routeType: 'un-authenticate',
-    element: <Login />
+    path: "/login",
+    routeType: "un-authenticate",
+    element: <Login />,
   },
-  DASHBOARD: {
-     path: '/dashboard',
+  HOME: {
+    path: "/home",
+    routeType: "authenticate",
+    element: <Home />,
+  },
+   ASK_QUESTION: {
+    path: '/ask-question',
     routeType: 'authenticate',
-    element: <Dashboard />
+    element: <AskQuestion />
+  },
+  QUESTIONS: {
+    path: '/questions',
+    routeType: 'authenticate',
+    element: <Questions />
+  },
+  QUESTIONDATA: {
+     path: '/questions/:id',
+    routeType: 'authenticate',
+    headerName: 'Edit User',
+    element: <QuestionData />,
+    navigatePath: (id: string) => `/questions/${id}`
   }
-
- 
 } as const;

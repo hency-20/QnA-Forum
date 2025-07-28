@@ -7,7 +7,7 @@ import {
 import AuthenticateRoute from './RouteGuard/AuthenticateRoute';
 import UnAuthenticateRoute from './RouteGuard/UnAuthenticateRoute';
 import ErrorBoundary from '../common/ErrorBoundary';
-
+import Layout from '../components/Layout';
 import { ROUTES } from '../constant/routesPath';
 
 const applySuspense = (routes: RouteObject[]): RouteObject[] => {
@@ -16,7 +16,7 @@ const applySuspense = (routes: RouteObject[]): RouteObject[] => {
     element: (
       <Suspense fallback={<div>Loading...</div>}>{route.element}</Suspense>
     )
-  }));
+  }));  
 };
 
 export const RoutesArray: RouteObject[] = applySuspense([
@@ -31,24 +31,22 @@ export const RoutesArray: RouteObject[] = applySuspense([
     if (route.routeType === 'authenticate') {
       routeObj['element'] = (
         <AuthenticateRoute>
-       
-           
-              <ErrorBoundary >
+          <Layout>
+            {ROUTES.HOME.path !== route.path ? (
+              <ErrorBoundary path={ROUTES.HOME.path}>
                 {route.element}
               </ErrorBoundary>
-            
-        
+            ) : (
+              route.element
+            )}
+          </Layout>
         </AuthenticateRoute>
       );
     } else if (route.routeType === 'un-authenticate') {
       routeObj['element'] = (
         <UnAuthenticateRoute>{route.element}</UnAuthenticateRoute>
       );
-    }else {
-  routeObj.element = (
-    <ErrorBoundary>{route.element}</ErrorBoundary>
-  );
-}
+    }
 
     return routeObj;
   })

@@ -17,6 +17,6 @@ module.exports = {
   },
 
   async down(queryInterface, Sequelize) {
-    await queryInterface.removeConstraint("user_profile");
+    await queryInterface.removeConstraint("user_profile", "fk_user_profile_user_id");
   },
 };
