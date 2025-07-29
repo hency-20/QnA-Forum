@@ -1,8 +1,10 @@
-import React from "react";
+import { postComment } from "@/api/comment.api";
+import Button from "@/common/Button";
+import Input from "@/common/Input";
 import { useForm } from "react-hook-form";
 
 interface Comment {
-id: string;
+  id: string;
   content: string;
 }
 
@@ -12,34 +14,39 @@ interface Props {
   comments: Comment[];
 }
 const CommentList = ({ parentType, parentId, comments }: Props) => {
-     const { register, handleSubmit, reset } = useForm<Comment>();
+  const { register, handleSubmit, reset } = useForm<Comment>();
 
-     const onSubmit = (data: Comment) => {
-         const payload = {
+  const onSubmit = async (data: Comment) => {
+    const payload = {
       content: data.content,
       comment_type: parentType,
-      question_id: parentType === "question" ? parentId : null,
-      answer_id: parentType === "answer" ? parentId : null,
+      comment_id: parentId,
     };
     console.log(payload);
-    
+    await postComment(payload);
+
     reset();
-     }
+  };
   return (
-     <div className="mt-2 pl-4 border-l">
+    <div className="mt-2 pl-4 border-l">
       {comments.map((c) => (
-        <div key={c.id} className="text-sm text-gray-600">{c.content}</div>
+        <div key={c.id} className="text-sm text-gray-600">
+          {c.content}
+        </div>
       ))}
 
-   
       <form onSubmit={handleSubmit(onSubmit)} className="mt-2">
-        <input
-          {...register("content", { required: true })}
+        <Input
+          name="content"
+          register={register}
           type="text"
           className="border px-2 py-1 w-full"
           placeholder="Add a comment..."
         />
-        <button type="submit" className="text-blue-500 text-sm mt-1">Post</button>
+
+        <Button type="submit" className="text-blue-500 text-sm mt-1">
+          Post
+        </Button>
       </form>
     </div>
   );

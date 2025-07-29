@@ -9,23 +9,22 @@ export interface Login {
   password: string;
 }
 
-export interface User{
- id: string;
+export interface User {
+  id: string;
   name: string;
   email: string;
-  role: 'admin' | 'user'; 
+  role: "admin" | "user";
 }
 
-export interface LoginResponse  {
- data: User;
-};
+export interface LoginResponse {
+  data: User;
+}
 
-export interface AskQuestionFormValues  {
+export interface AskQuestionFormValues {
   title: string;
   description: string;
   tags: string[];
-};
-
+}
 
 export interface Tag {
   id: string;
@@ -39,6 +38,55 @@ export interface QuestionWithTags {
   description: string;
   is_closed: boolean;
   createdAt: string;
-  updatedAt: string;
   tags: Tag[];
+}
+
+export interface QuestionResponse {
+  id: string;
+  user_id: string;
+  title: string;
+  description: string;
+  is_closed: boolean;
+  createdAt: string;
+  user: UserQ;
+  answers: Answer[];
+  comments: CommentQ[];
+  tags: TagQ[];
+}
+export interface UserQ {
+  id: string;
+  name: string;
+}
+
+export interface Answer {
+  id: string;
+  user_id: string;
+  question_id: string;
+  content: string;
+  createdAt: string;
+  user: UserQ;
+  comments: CommentQ[];
+  votes: Vote[];
+}
+
+export interface CommentQ {
+  id: string;
+  user_id: string;
+  comment_id: string;
+  comment_type: "question" | "answer";
+  content: string;
+  createdAt: string;
+}
+export interface Vote {
+  id: string;
+  user_id: string;
+  votable_id: string;
+  votable_type: "question" | "answer";
+  vote_type: "up" | "down";
+}
+
+export interface TagQ {
+  id: string;
+  name: string;
+  createdAt: string;
 }

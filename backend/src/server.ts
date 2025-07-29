@@ -11,7 +11,7 @@ const PORT = process.env.PORT || 5000;
   try {
     await sequelize.sync();
     app.listen(PORT, () => {
-      // logger.info(`server started at http://localhost:${PORT}`);
+       //logger.info(`server started at http://localhost:${PORT}`);
     });
   } catch (err) {
     logger.error(`Failed to start server", ${err}`);

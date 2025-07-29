@@ -1,7 +1,9 @@
 import express from "express";
 import authRoutes from "@/modules/auth/auth.route";
 import questionRoutes from "@/modules/question/question.route";
-import answerRoutes from "@/modules/answer/answer.route"
+import answerRoutes from "@/modules/answer/answer.route";
+import commentRoutes from "@/modules/comment/comment.route";
+import voteRoutes from "@/modules/vote/vote.route"
 import cors from "cors";
 import cookieParser from "cookie-parser";
 
@@ -12,5 +14,7 @@ app.use(express.json());
 app.use("/api", authRoutes);
 app.use("/api", questionRoutes);
 app.use("/api", answerRoutes);
+app.use("/api", commentRoutes);
+app.use("/api", voteRoutes);
 
 export default app;

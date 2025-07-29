@@ -57,7 +57,7 @@ const Home = () => {
       </div>
 
       <div>
-        <h2 className="text-lg font-medium mb-2">Your Questions</h2>
+        <h2 className="text-lg font-medium mb-2">Interesting posts for you</h2>
         <div className="space-y-3">
           <ul className="space-y-4">
             {questions.map((q) => (

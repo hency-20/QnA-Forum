@@ -62,6 +62,7 @@ class QuestionRepository extends BaseRepository<Question> {
 
   async getQuestionDetails(id: string) {
     return this.findByPk(id, {
+      attributes: { exclude: ["updatedAt", "deletedAt"] },
       include: [
         {
           model: sequelize.models.User,
@@ -69,6 +70,7 @@ class QuestionRepository extends BaseRepository<Question> {
         },
         {
           model: sequelize.models.Answer,
+          attributes: { exclude: ["updatedAt", "deletedAt"] },
           include: [
             {
               model: sequelize.models.User,
@@ -76,17 +78,20 @@ class QuestionRepository extends BaseRepository<Question> {
             },
             {
               model: sequelize.models.Comment,
+              attributes: { exclude: ["updatedAt", "deletedAt"] },
               where: { comment_type: "answer" },
               required: false,
             },
             {
               model: sequelize.models.Vote,
+              attributes: { exclude: ["updatedAt", "deletedAt"] },
               required: false,
             },
           ],
         },
         {
           model: sequelize.models.Comment,
+          attributes: { exclude: ["updatedAt", "deletedAt"] },
           where: {
             comment_type: "question",
           },
@@ -94,7 +99,13 @@ class QuestionRepository extends BaseRepository<Question> {
         },
         {
           model: sequelize.models.Tag,
+          attributes: { exclude: ["updatedAt", "deletedAt"] },
           through: { attributes: [] },
+        },
+        {
+          model: sequelize.models.Vote,
+          attributes: { exclude: ["updatedAt", "deletedAt"] },
+          required: false,
         },
       ],
     });
