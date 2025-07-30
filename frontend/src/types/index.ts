@@ -14,6 +14,7 @@ export interface User {
   name: string;
   email: string;
   role: "admin" | "user";
+  img: string
 }
 
 export interface LoginResponse {
@@ -48,6 +49,9 @@ export interface QuestionResponse {
   description: string;
   is_closed: boolean;
   createdAt: string;
+  upvotes: number;
+  downvotes: number;
+  current_vote: "up" | "down" | "null";
   user: UserQ;
   answers: Answer[];
   comments: CommentQ[];
@@ -65,6 +69,9 @@ export interface Answer {
   content: string;
   createdAt: string;
   user: UserQ;
+  upvotes: number;
+  downvotes: number;
+  current_vote: "up" | "down" | "null";
   comments: CommentQ[];
   votes: Vote[];
 }

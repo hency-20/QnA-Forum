@@ -22,12 +22,13 @@ const Login = () => {
   const onSubmit = async (data: Login) => {
     try {
       const result = await loginUser(data);
-       const { id, name, email, role } = result.data;
+       const { id, name, email, role, img } = result.data;
     await  dispatchSetUser({
         id: id,
         name: name,
         email: email,
         role: role,
+        img: img,
         isLoggedIn: true,
       });
       console.log("Login Success:", result);

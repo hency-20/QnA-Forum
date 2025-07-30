@@ -7,18 +7,19 @@ const Login = lazy(() => import("@/pages/Login"));
 const Home = lazy(() => import("@/pages/Home"));
 const AskQuestion = lazy(() => import("@/pages/AskQuestion"));
 const Questions = lazy(() => import('@/pages/Question'));
-const QuestionData = lazy(() => import('../pages/QuestionDetailPage'))
+const QuestionInfo = lazy(() => import('../pages/QuestionDetailPage'));
+const UserProfile = lazy(() => import('../pages/UserProfile'))
 
 export type RoutesType = {
   [key in "DEFAULT" | "REGISTER" | "LOGIN" | "HOME" | 'ASK_QUESTION' 
-    | 'QUESTIONS' | "QUESTIONDATA"]: {
+    | 'QUESTIONS' | "QUESTIONINFO" | "USER_PROFILE"]: {
     path: string;
     headerName?: string;
     routeType: "public" | "authenticate" | "un-authenticate";
     element: RouteObject["element"];
   };
 }& {
-  [key in 'QUESTIONDATA']: {
+  [key in 'QUESTIONINFO']: {
     navigatePath: (id: string) => string;
   };
 };
@@ -49,16 +50,22 @@ export const ROUTES: RoutesType = {
     routeType: 'authenticate',
     element: <AskQuestion />
   },
+  USER_PROFILE: {
+     path: '/profile',
+    routeType: 'authenticate',
+    element: <UserProfile />
+  }
+  ,
   QUESTIONS: {
     path: '/questions',
     routeType: 'authenticate',
     element: <Questions />
   },
-  QUESTIONDATA: {
+  QUESTIONINFO: {
      path: '/questions/:id',
     routeType: 'authenticate',
     headerName: 'Edit User',
-    element: <QuestionData />,
+    element: <QuestionInfo />,
     navigatePath: (id: string) => `/questions/${id}`
   }
 } as const;

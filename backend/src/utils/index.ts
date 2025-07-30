@@ -16,7 +16,7 @@ export const comparePassword = async (
 
 export const generateToken = async (payload: object) => {
      const secret = process.env.JWT_SECRET!;
-  const expiresIn = "1y";
+  const expiresIn = "1d";
 
   return jwt.sign(payload,secret,{expiresIn})
 }

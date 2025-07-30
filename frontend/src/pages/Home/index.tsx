@@ -9,7 +9,7 @@ const Home = () => {
   const navigate = useNavigate();
   const [questions, setQuestions] = useState<QuestionWithTags[]>([]);
   function handleQuestion(id: string) {
-    navigate(ROUTES.QUESTIONDATA.navigatePath(id));
+    navigate(ROUTES.QUESTIONINFO.navigatePath(id));
   }
 
   useEffect(() => {

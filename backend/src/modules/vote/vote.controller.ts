@@ -7,8 +7,6 @@ class VoteController {
     try {
       const { votable_id, votable_type, vote_type } = req.body;
       const user_id = req.user?.id;
-      console.log(votable_id, "vote id");
-      
 
       if (!user_id) {
         return errorResponse(res, "Unauthorized", "User not logged in", 401);

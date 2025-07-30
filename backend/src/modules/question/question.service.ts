@@ -22,12 +22,39 @@ class QuestionService {
     }
   }
 
-  async getAllQuestions(){
+  async getAllQuestions() {
     return questionRepository.listAllQuestions();
   }
 
-  async getQuestionDetails(id: string){
-    return questionRepository.getQuestionDetails(id);
+  async getQuestionDetails(id: string, userId: string) {
+    const question = await questionRepository.getQuestionDetails(id);
+
+    if (!question) {
+      return null;
+    }
+
+    const questionVotes = question.votes || [];
+    const upQ = questionVotes.filter((v) => v.vote_type == "up").length;
+
+    const downQ = questionVotes.filter((v) => v.vote_type == "down").length;
+    question.setDataValue("upvotes", upQ);
+    question.setDataValue("downvotes", downQ);
+
+    const currentQVote = questionVotes.find((v) => v.user_id === userId);
+    question.setDataValue("current_vote", currentQVote?.vote_type ?? null);
+
+    question.answers?.forEach((answer) => {
+      const answerVotes = answer.votes || [];
+      const upQ = answerVotes.filter((v) => v.vote_type == "up").length;
+      const downQ = answerVotes.filter((v) => v.vote_type == "down").length;
+      answer.setDataValue("upvotes", upQ);
+      answer.setDataValue("downvotes", downQ);
+
+      const currentQVote = answerVotes.find((v) => v.user_id === userId);
+      answer.setDataValue("current_vote", currentQVote?.vote_type ?? null);
+    });
+
+    return question;
   }
 }
 

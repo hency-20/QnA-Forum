@@ -1,9 +1,15 @@
 import { ROUTES } from "@/constant/routesPath";
+import { currentUser } from "@/redux/ducks/user";
+import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 const Header = () => {
   const navigate = useNavigate();
+const user = useSelector(currentUser);
 
+const handleProfile = () => {
+navigate(ROUTES.USER_PROFILE.path);
+}
   return (
     <header className="w-full bg-white shadow-md flex items-center justify-between px-6 py-3">
       <div
@@ -21,8 +27,8 @@ const Header = () => {
         />
       </div>
 
-      <div className="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-white font-semibold">
-        <span>U</span>
+      <div className="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-white font-semibold" onClick={handleProfile}>
+       <img src={user.img} alt="profile" className="w-full h-full object-cover" />
       </div>
     </header>
   );

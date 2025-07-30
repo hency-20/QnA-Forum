@@ -1,7 +1,9 @@
 import { questionData } from "@/api/question.api";
+import { createVote } from "@/api/vote.api";
 import AnswerForm from "@/components/AnswerForm";
 import CommentList from "@/components/CommentList";
 import ListAnswer from "@/components/ListAnswer";
+import VoteButton from "@/components/VoteButton";
 import type { QuestionResponse } from "@/types";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -10,6 +12,15 @@ const QuestionDetailPage = () => {
   const { id } = useParams();
   const [question, setQuestion] = useState<QuestionResponse | null>(null);
 
+  const handleVote = async(
+    targetId: string,
+     targetType: 'question' | 'answer',
+    voteType: 'up' | 'down') => {
+    await createVote({votable_id: targetId,votable_type: targetType,vote_type:voteType})
+    console.log("vote done successfully");
+    
+  }
+
   useEffect(() => {
     if (!id) return;
     questionData(id)
@@ -17,10 +28,11 @@ const QuestionDetailPage = () => {
       .catch(console.error);
   }, [id]);
   console.log(question);
-  
+
   if (!question) return <p>Loading...</p>;
   return (
     <>
+    <VoteButton upVote={question.upvotes} downVote={question.downvotes} currentVote={question.current_vote} onVote={(type) => handleVote(question.id,"question",type)}/>
       <h1 className="text-2xl font-bold">{question.title}</h1>
 
       <div
@@ -41,7 +53,7 @@ const QuestionDetailPage = () => {
         comments={question.comments}
       />
 
-      <ListAnswer answers={question.answers} />
+      <ListAnswer answers={question.answers} onVote={handleVote} />
       <AnswerForm question_id={question.id} is_closed={question.is_closed} />
     </>
   );

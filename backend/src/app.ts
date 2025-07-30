@@ -3,7 +3,8 @@ import authRoutes from "@/modules/auth/auth.route";
 import questionRoutes from "@/modules/question/question.route";
 import answerRoutes from "@/modules/answer/answer.route";
 import commentRoutes from "@/modules/comment/comment.route";
-import voteRoutes from "@/modules/vote/vote.route"
+import voteRoutes from "@/modules/vote/vote.route";
+import userRoutes from "@/modules/user/user.route"
 import cors from "cors";
 import cookieParser from "cookie-parser";
 
@@ -16,5 +17,6 @@ app.use("/api", questionRoutes);
 app.use("/api", answerRoutes);
 app.use("/api", commentRoutes);
 app.use("/api", voteRoutes);
+app.use("/api", userRoutes);
 
 export default app;

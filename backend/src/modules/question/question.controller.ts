@@ -35,10 +35,15 @@ class QuestionController {
     }
   }
 
-  async getQuestionDetails(req: Request, res: Response) {
+  async getQuestionDetails(req: CustomRequest, res: Response) {
     try {
       const { id } = req.params;
-      const question = await questionService.getQuestionDetails(id);
+        const userId = req.user?.id;
+
+      if (!userId) {
+        return errorResponse(res, "Unauthorized user", "User not logged in", 401);
+      }
+      const question = await questionService.getQuestionDetails(id, userId);
       successResponse(res, question, "Question fetched successfully!");
     } catch (error) {
       errorResponse(res, error, "error in fetch question");

@@ -4,6 +4,7 @@ import sequelize from "@/config/dbConfig";
 import { comparePassword, generateToken, hashPassword } from "@/utils";
 import { Role } from "@/model/Role.model";
 import dotenv from "dotenv";
+import { Profile } from "@/model/Profile.model";
 dotenv.config();
 
 class AuthService {
@@ -47,7 +48,9 @@ class AuthService {
 
   async login(data: Login) {
     const user = await authRepository.findByEmail(data.email, {
-      include: [{ model: Role, attributes: ["name"] }],
+      include: [{ model: Role, attributes: ["name"] },{
+        model: Profile, attributes: ["img_url"]
+      }],
     });
   
     
@@ -71,6 +74,7 @@ class AuthService {
       id: user.id,
       email: user.email,
       role: user.role.name,
+      img: user.profile.img_url,
       token: token,
     };
   }

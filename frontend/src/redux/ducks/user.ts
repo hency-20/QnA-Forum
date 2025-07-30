@@ -5,6 +5,7 @@ export type UserState = {
   name: string;
   email: string;
   role: string;
+  img: string;
   isLoggedIn: boolean;
 };
 
@@ -13,6 +14,7 @@ const initialState: UserState = {
   name: "",
   email: "",
   role: "",
+  img: "",
   isLoggedIn: false,
 };
 
@@ -32,6 +34,8 @@ const user = createSlice({
 });
 
 export const currentUser = (state: { user: UserState }) => state.user;
+console.log(currentUser,"reduxxxxx");
+
 
 export const { setUser, clearUser } = user.actions;
 export default user.reducer;
