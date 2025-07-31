@@ -9,6 +9,12 @@ export interface Login {
   password: string;
 }
 
+export interface Profile{
+  name: string,
+  bio: string,
+  img_url: string
+}
+
 export interface User {
   id: string;
   name: string;

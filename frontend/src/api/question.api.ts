@@ -20,7 +20,7 @@ export const listQuestions = async () => {
   const response = await getApi<{ data: QuestionWithTags[] }>("/questions", {
     withCredentials: true,
   });
-  console.log(response.data);
+  // console.log(response.data);
   return response.data.data;
 };
 

@@ -5,13 +5,15 @@ import type { QuestionWithTags } from "@/types";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import moment from "moment";
+
 const Questions = () => {
   const navigate = useNavigate();
   const [questions, setQuestions] = useState<QuestionWithTags[]>([]);
 
   function handleQuestion(id: string) {
-    navigate(ROUTES.QUESTIONDATA.navigatePath(id));
+    navigate(ROUTES.QUESTIONINFO.navigatePath(id));
   }
+
   useEffect(() => {
     listQuestions()
       .then((res) => {
@@ -23,45 +25,47 @@ const Questions = () => {
   }, []);
 
   return (
-    <div className="p-4">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-2xl font-bold">Newest Questions</h2>
+    <div className="p-6 font-sans bg-white min-h-screen">
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-3xl font-semibold text-green-700 tracking-tight">
+          🌱 Newest Questions
+        </h2>
         <Button
-          className="mt-6 bg-blue-600 text-white px-4 py-2 rounded"
+          className="bg-green-600 hover:bg-green-700 text-white font-medium px-4 py-2 rounded-lg shadow transition"
           onClick={() => navigate(ROUTES.ASK_QUESTION.path)}
         >
           Ask Question
         </Button>
       </div>
 
-      <ul className="space-y-4">
+      <ul className="space-y-6">
         {questions.map((q) => (
           <li
             key={q.id}
-            className="p-4 border rounded-lg shadow hover:bg-gray-50 transition duration-200"
+            className="p-5 border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition bg-green-50 hover:bg-green-100/30"
           >
             <h3
-              className="text-lg font-semibold text-blue-600 hover:underline cursor-pointer"
+              className="text-xl font-medium text-green-800 hover:underline cursor-pointer"
               onClick={() => handleQuestion(q.id)}
             >
               {q.title}
             </h3>
             <div
-              className="text-sm text-gray-500 mt-2"
+              className="text-sm text-gray-700 mt-2 leading-relaxed line-clamp-3"
               dangerouslySetInnerHTML={{ __html: q.description }}
             />
-            <div className="flex items-center gap-2 mt-2 flex-wrap">
+            <div className="flex items-center gap-2 mt-3 flex-wrap">
               {q.tags.map((tag) => (
                 <span
                   key={tag.id}
-                  className="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded-full"
+                  className="text-xs bg-green-200 text-green-800 px-3 py-1 rounded-full font-medium"
                 >
-                  {tag.name}
+                  #{tag.name}
                 </span>
               ))}
             </div>
-            <div className="text-xs text-gray-400 mt-1">
-              Asked: {moment(q.createdAt).fromNow()}
+            <div className="text-xs text-gray-500 mt-2">
+              Asked {moment(q.createdAt).fromNow()}
             </div>
           </li>
         ))}

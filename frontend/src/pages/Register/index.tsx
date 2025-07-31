@@ -4,80 +4,76 @@ import Input from "@/common/Input/index";
 import PasswordInput from "@/common/Input/PasswordInput";
 import Button from "@/common/Button";
 import type { Signup } from "@/types";
-import { signupUser } from "@/api/user.api";
+import { signupUser } from "@/api/auth.api";
 import { Link, useNavigate } from "react-router-dom";
 import { ROUTES } from "@/constant/routesPath";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { signupSchema } from "@/schema/signUpSchema";
 
 const Register = () => {
-     const navigate = useNavigate();
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<Signup>({resolver: yupResolver(signupSchema)});
+  } = useForm<Signup>({ resolver: yupResolver(signupSchema) });
 
-  const onSubmit = async(data: Signup) => {
+  const onSubmit = async (data: Signup) => {
     try {
       const result = await signupUser(data);
       console.log("Signup Success:", result);
-      navigate(ROUTES.LOGIN.path)
-     
+      navigate(ROUTES.LOGIN.path);
     } catch (error) {
       console.error("Signup Error:", error);
-     
     }
   };
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-          <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="w-full max-w-md  mx-auto p-4 bg-white rounded shadow-md"
-    >
-      <h2 className="text-xl font-bold mb-4 text-center">Sign Up</h2>
+  <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-blue-50 to-emerald-50">
+  <form
+    onSubmit={handleSubmit(onSubmit)}
+    className="w-full max-w-md p-6 bg-white rounded-lg shadow-lg "
+  >
+    <h2 className="text-2xl font-semibold mb-6 text-center text-emerald-700">
+      Sign Up
+    </h2>
 
-      <Input
-        label="User Name"
-        name="name"
-        register={register}
-        error={errors.name}
-        placeholder="Enter first name"
-      />
+    <Input
+      label="User Name"
+      name="name"
+      register={register}
+      error={errors.name}
+      placeholder="Enter your name"
+    />
+    <Input
+      label="Email"
+      name="email"
+      register={register}
+      error={errors.email}
+      placeholder="Enter email"
+      type="email"
+    />
+    <PasswordInput
+      label="Password"
+      name="password"
+      register={register}
+      error={errors.password}
+      placeholder="Enter password"
+    />
 
-      <Input
-        label="Email"
-        name="email"
-        register={register}
-        error={errors.email}
-        placeholder="Enter email"
-        type="email"
-      />
+    <Button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700">
+      Register
+    </Button>
 
-      <PasswordInput
-        label="Password"
-        name="password"
-        register={register}
-        error={errors.password}
-        placeholder="Enter password"
-      />
+    <p className="mt-4 text-center text-sm text-emerald-700">
+      Already have an account?{" "}
+      <Link to={ROUTES.LOGIN.path} className="text-blue-600 hover:underline">
+        Login
+      </Link>
+    </p>
+  </form>
+</div>
 
-      <Button type="submit" className="w-full">
-        Register
-      </Button>
 
-      <p className="mt-4 text-center text-sm text-gray-600">
-    Already have an account?{" "}
-    <Link
-      to={ROUTES.LOGIN.path}
-      className="text-blue-500 hover:underline font-medium"
-    >
-      Login
-    </Link>
-  </p>
-    </form>
-    </div>
-  
   );
 };
 

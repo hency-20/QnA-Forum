@@ -2,96 +2,103 @@ import { listQuestions } from "@/api/question.api";
 import Button from "@/common/Button";
 import { ROUTES } from "@/constant/routesPath";
 import type { QuestionWithTags } from "@/types";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import moment from "moment";
+import {
+  Lightbulb,
+  MessageSquare,
+  FileQuestion,
+  PlusCircle,
+} from "lucide-react";
+import { useSelector } from "react-redux";
+import { currentUser } from "@/redux/ducks/user";
+
 const Home = () => {
   const navigate = useNavigate();
   const [questions, setQuestions] = useState<QuestionWithTags[]>([]);
-  function handleQuestion(id: string) {
-    navigate(ROUTES.QUESTIONINFO.navigatePath(id));
-  }
 
+const user = useSelector(currentUser)
   useEffect(() => {
     listQuestions()
-      .then((res) => {
-        setQuestions(res);
-      })
-      .catch((err) => {
-        console.error("Error loading questions:", err);
-      });
+      .then((res) => setQuestions(res))
+      .catch((err) => console.error("Error loading questions:", err));
   }, []);
+
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between ">
-        <div className=" text-2xl font-semibold text-gray-800">
-          👋 Welcome back, user
-          <p className="text-base text-gray-500 mt-1">
+    <div className="space-y-8 px-4">
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-3xl font-bold text-emerald-700 mb-1">
+            🚀 Welcome back, {user.name}
+          </h1>
+          <p className="text-gray-500 text-sm">
             Here’s what’s happening today.
           </p>
         </div>
-        <div className="">
-          {" "}
-          <Button
-            className="mt-6 bg-blue-600 text-white px-4 py-2 rounded"
-            onClick={() => navigate(ROUTES.ASK_QUESTION.path)}
-          >
-            Ask Question
-          </Button>
-        </div>
+        <Button
+          className="bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-2 px-4 py-2 rounded-lg shadow"
+          onClick={() => navigate(ROUTES.ASK_QUESTION.path)}
+        >
+          <PlusCircle className="w-4 h-4" />
+          Ask Question
+        </Button>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
-        <div className="p-4 rounded-xl shadow bg-white text-center">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="p-5 rounded-2xl bg-white shadow hover:shadow-md transition text-center">
+          <FileQuestion className="mx-auto mb-2 text-emerald-600" />
           <h3 className="text-sm text-gray-500">Total Questions</h3>
-          <p className="text-xl font-bold"></p>
+          <p className="text-2xl font-semibold text-gray-800">–</p>
         </div>
-        <div className="p-4 rounded-xl shadow bg-white text-center">
+        <div className="p-5 rounded-2xl bg-white shadow hover:shadow-md transition text-center">
+          <MessageSquare className="mx-auto mb-2 text-emerald-600" />
           <h3 className="text-sm text-gray-500">Total Answers</h3>
-          <p className="text-xl font-bold"></p>
+          <p className="text-2xl font-semibold text-gray-800">–</p>
         </div>
-        <div className="p-4 rounded-xl shadow bg-white text-center">
+        <div className="p-5 rounded-2xl bg-white shadow hover:shadow-md transition text-center">
+          <Lightbulb className="mx-auto mb-2 text-emerald-600" />
           <h3 className="text-sm text-gray-500">Total Comments</h3>
-          <p className="text-xl font-bold"></p>
+          <p className="text-2xl font-semibold text-gray-800">–</p>
         </div>
       </div>
 
       <div>
-        <h2 className="text-lg font-medium mb-2">Interesting posts for you</h2>
-        <div className="space-y-3">
-          <ul className="space-y-4">
-            {questions.map((q) => (
-              <li
-                key={q.id}
-                className="p-4 border rounded-lg shadow hover:bg-gray-50 transition duration-200"
+        <h2 className="text-xl font-semibold text-emerald-700 mb-4">
+          📚 Interesting Posts For You
+        </h2>
+        <ul className="space-y-4">
+          {questions.map((q) => (
+            <li
+              key={q.id}
+              className="p-5 bg-white rounded-xl shadow hover:shadow-md border transition"
+            >
+              <h3
+                onClick={() => navigate(ROUTES.QUESTIONINFO.navigatePath(q.id))}
+                className="text-lg font-medium text-emerald-700 hover:underline cursor-pointer"
               >
-                <h3
-                  className="text-lg font-semibold text-blue-600 hover:underline cursor-pointer"
-                  onClick={() => handleQuestion(q.id)}
-                >
-                  {q.title}
-                </h3>
-                <div
-                  className="text-sm text-gray-500 mt-2"
-                  dangerouslySetInnerHTML={{ __html: q.description }}
-                />
-                <div className="flex items-center gap-2 mt-2 flex-wrap">
-                  {q.tags.map((tag) => (
-                    <span
-                      key={tag.id}
-                      className="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded-full"
-                    >
-                      {tag.name}
-                    </span>
-                  ))}
-                </div>
-                <div className="text-xs text-gray-400 mt-1">
-                  Asked: {moment(q.createdAt).fromNow()}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+                {q.title}
+              </h3>
+              <div
+                className="text-sm text-gray-600 mt-2 line-clamp-3"
+                dangerouslySetInnerHTML={{ __html: q.description }}
+              />
+              <div className="flex gap-2 flex-wrap mt-3">
+                {q.tags.map((tag) => (
+                  <span
+                    key={tag.id}
+                    className="bg-emerald-100 text-emerald-700 text-xs px-3 py-1 rounded-full font-medium"
+                  >
+                    #{tag.name}
+                  </span>
+                ))}
+              </div>
+              <div className="text-xs text-gray-400 mt-2">
+                Asked {moment(q.createdAt).fromNow()}
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

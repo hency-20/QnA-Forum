@@ -32,29 +32,56 @@ const QuestionDetailPage = () => {
   if (!question) return <p>Loading...</p>;
   return (
     <>
-    <VoteButton upVote={question.upvotes} downVote={question.downvotes} currentVote={question.current_vote} onVote={(type) => handleVote(question.id,"question",type)}/>
-      <h1 className="text-2xl font-bold">{question.title}</h1>
+    <div className="max-w-4xl mx-auto px-4 py-6 font-[Inter]">
+      <div className="bg-white shadow-md rounded-xl p-6 border border-green-200">
+        <div className="flex gap-4">
+          <div>
+            <VoteButton
+              upVote={question.upvotes}
+              downVote={question.downvotes}
+              currentVote={question.current_vote}
+              onVote={(type) => handleVote(question.id, "question", type)}
+            />
+          </div>
 
-      <div
-        className="text-sm text-gray-500 mt-2"
-        dangerouslySetInnerHTML={{ __html: question.description }}
-      />
-      <div className="flex gap-2 mt-2">
-        {question.tags.map((tag) => (
-          <span key={tag.id} className="text-sm bg-blue-100 px-2 py-1 rounded">
-            {tag.name}
-          </span>
-        ))}
+          <div className="flex-1">
+            <h1 className="text-3xl font-semibold text-green-700 mb-2">
+              {question.title}
+            </h1>
+
+            <div
+              className="text-gray-700 text-base leading-relaxed mb-4"
+              dangerouslySetInnerHTML={{ __html: question.description }}
+            />
+
+            <div className="flex flex-wrap gap-2 mb-4">
+              {question.tags.map((tag) => (
+                <span
+                  key={tag.id}
+                  className="text-sm font-medium px-3 py-1 bg-green-100 text-green-800 rounded-full"
+                >
+                  #{tag.name}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <CommentList
+          parentType="question"
+          parentId={question.id}
+          comments={question.comments}
+        />
       </div>
 
-      <CommentList
-        parentType="question"
-        parentId={question.id}
-        comments={question.comments}
-      />
+      <div className="mt-6">
+        <ListAnswer answers={question.answers} onVote={handleVote} />
+      </div>
 
-      <ListAnswer answers={question.answers} onVote={handleVote} />
-      <AnswerForm question_id={question.id} is_closed={question.is_closed} />
+      <div className="mt-6 bg-white border border-green-200 rounded-xl shadow-md p-6">
+        <AnswerForm question_id={question.id} is_closed={question.is_closed} />
+      </div>
+    </div>
     </>
   );
 };

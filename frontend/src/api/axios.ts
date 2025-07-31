@@ -5,13 +5,6 @@ axios.defaults.baseURL = import.meta.env.VITE_API_URL;
 export const getApi = <T>(url: string, config?: AxiosRequestConfig) =>
   axios.get<T>(url, config);
 
-
-// export const postApi = <T, D = unknown>(
-//   url: string,
-//   data?: D,
-//   config?: AxiosRequestConfig
-// ) => axios.post<T, D>(url, data, config);
-
 export const postApi = <T, D = unknown>(
   url: string,
   data?: D,
@@ -28,3 +21,11 @@ export const putApi = <T, D = unknown>(
   data?: D,
   config?: AxiosRequestConfig
 ) => axios.put<T>(url, data, config);
+
+export const patchApi = <T, D = unknown>(
+  url: string,
+  data?: D,
+  config?: AxiosRequestConfig
+) => {
+  return axios.patch<T>(url, data, config);
+};

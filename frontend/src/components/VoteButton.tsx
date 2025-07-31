@@ -11,31 +11,30 @@ interface VoteProps {
 
 const VoteButton = ({ upVote, downVote, currentVote, onVote }: VoteProps) => {
   return (
-    <div>
+       <div className="flex flex-col items-center bg-white border border-gray-200 rounded-lg p-3 shadow w-16 text-sm">
       <Button
-        className={`text-sm ${
-          currentVote === "up" ? "text-blue-600" : "text-gray-500"
+        className={`p-1.5 rounded-full hover:bg-emerald-100 transition ${
+          currentVote === "up" ? "text-emerald-600" : "text-gray-400"
         }`}
         name="up"
         onClick={() => onVote("up")}
       >
-  
-        <LuArrowBigUp />
+        <LuArrowBigUp size={22} />
       </Button>
 
-      <div className="font-medium text-sm">{upVote}</div>
+      <span className="font-semibold text-emerald-700 mt-1">{upVote}</span>
 
       <Button
-        className={`text-sm ${
-          currentVote === "down" ? "text-red-600" : "text-gray-500"
+        className={`p-1.5 rounded-full hover:bg-red-100 transition ${
+          currentVote === "down" ? "text-red-600" : "text-gray-400"
         }`}
         name="down"
         onClick={() => onVote("down")}
       >
-      
-        <LuArrowBigDown />
+        <LuArrowBigDown size={22} />
       </Button>
-      <div className="font-medium text-sm">{downVote}</div>
+
+      <span className="font-semibold text-red-600 mt-1">{downVote}</span>
     </div>
   );
 };

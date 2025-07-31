@@ -6,20 +6,30 @@ const Register = lazy(() => import("@/pages/Register"));
 const Login = lazy(() => import("@/pages/Login"));
 const Home = lazy(() => import("@/pages/Home"));
 const AskQuestion = lazy(() => import("@/pages/AskQuestion"));
-const Questions = lazy(() => import('@/pages/Question'));
-const QuestionInfo = lazy(() => import('../pages/QuestionDetailPage'));
-const UserProfile = lazy(() => import('../pages/UserProfile'))
+const Questions = lazy(() => import("@/pages/Question"));
+const QuestionInfo = lazy(() => import("../pages/QuestionDetailPage"));
+const UserProfile = lazy(() => import("../pages/UserProfile"));
+const Activity = lazy(() => import("../pages/Activity"));
 
 export type RoutesType = {
-  [key in "DEFAULT" | "REGISTER" | "LOGIN" | "HOME" | 'ASK_QUESTION' 
-    | 'QUESTIONS' | "QUESTIONINFO" | "USER_PROFILE"]: {
+  [key in
+    | "DEFAULT"
+    | "REGISTER"
+    | "LOGIN"
+    | "HOME"
+    | "ASK_QUESTION"
+    | "QUESTIONS"
+    | "QUESTIONINFO"
+    | "USER_PROFILE"
+    | "ACTIVITY"]: {
     path: string;
-    headerName?: string;
+
     routeType: "public" | "authenticate" | "un-authenticate";
+    allowedRoles: string[];
     element: RouteObject["element"];
   };
-}& {
-  [key in 'QUESTIONINFO']: {
+} & {
+  [key in "QUESTIONINFO"]: {
     navigatePath: (id: string) => string;
   };
 };
@@ -29,43 +39,55 @@ export const ROUTES: RoutesType = {
     path: "/",
     routeType: "public",
     element: <Root />,
+    allowedRoles: ["user", "admin"],
   },
   REGISTER: {
     path: "/register",
     routeType: "un-authenticate",
+    allowedRoles: ["user"],
     element: <Register />,
   },
   LOGIN: {
     path: "/login",
     routeType: "un-authenticate",
+    allowedRoles: ["user", "admin"],
     element: <Login />,
   },
   HOME: {
     path: "/home",
     routeType: "authenticate",
+    allowedRoles: ["user"],
     element: <Home />,
   },
-   ASK_QUESTION: {
-    path: '/ask-question',
-    routeType: 'authenticate',
-    element: <AskQuestion />
+  ASK_QUESTION: {
+    path: "/ask-question",
+    routeType: "authenticate",
+    allowedRoles: ["user"],
+    element: <AskQuestion />,
   },
   USER_PROFILE: {
-     path: '/profile',
-    routeType: 'authenticate',
-    element: <UserProfile />
-  }
-  ,
+    path: "/profile",
+    routeType: "authenticate",
+    allowedRoles: ["user"],
+    element: <UserProfile />,
+  },
   QUESTIONS: {
-    path: '/questions',
-    routeType: 'authenticate',
-    element: <Questions />
+    path: "/questions",
+    routeType: "authenticate",
+    allowedRoles: ["user"],
+    element: <Questions />,
   },
   QUESTIONINFO: {
-     path: '/questions/:id',
-    routeType: 'authenticate',
-    headerName: 'Edit User',
+    path: "/questions/:id",
+    routeType: "authenticate",
+    allowedRoles: ["user"],
     element: <QuestionInfo />,
-    navigatePath: (id: string) => `/questions/${id}`
-  }
+    navigatePath: (id: string) => `/questions/${id}`,
+  },
+  ACTIVITY: {
+    path: "/activity",
+    routeType: "authenticate",
+    allowedRoles: ["user"],
+    element: <Activity />,
+  },
 } as const;
