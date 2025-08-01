@@ -31,7 +31,9 @@ const Login = () => {
         isLoggedIn: true,
       });
       console.log("Login Success:", result);
-      navigate(ROUTES.HOME.path);
+       if(role == "user"){navigate(ROUTES.HOME.path);}else{
+        navigate(ROUTES.ADMINDASH.path)
+      }
     } catch (error) {
       console.error("Login Error:", error);
     }

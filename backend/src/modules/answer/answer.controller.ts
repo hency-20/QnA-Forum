@@ -15,6 +15,7 @@ class AnswerController{
   
  }
       const answer = await answerService.addAnswer({question_id,userId,content});
+      
       successResponse(res, answer, "answer added successfully!")
     }catch(error){
         errorResponse(res, error, "Internal server error")
