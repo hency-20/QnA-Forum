@@ -5,6 +5,7 @@ import type { QuestionWithTags } from "@/types";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import moment from "moment";
+import socket from "@/socket";
 
 const Questions = () => {
   const navigate = useNavigate();
@@ -22,6 +23,14 @@ const Questions = () => {
       .catch((err) => {
         console.error("Error loading questions:", err);
       });
+
+    socket.on("new-question", (newQuestion) => {
+      setQuestions((prev) => [newQuestion, ...prev]);
+    });
+
+    return () => {
+      socket.off("new-question");
+    };
   }, []);
 
   return (
@@ -55,14 +64,18 @@ const Questions = () => {
               dangerouslySetInnerHTML={{ __html: q.description }}
             />
             <div className="flex items-center gap-2 mt-3 flex-wrap">
-              {q.tags.map((tag) => (
-                <span
-                  key={tag.id}
-                  className="text-xs bg-green-200 text-green-800 px-3 py-1 rounded-full font-medium"
-                >
-                  #{tag.name}
-                </span>
-              ))}
+              {Array.isArray(q.tags) &&
+                q.tags.map((tag, index) => {
+                  if (!tag || typeof tag.name !== "string") return null;
+                  return (
+                    <span
+                      key={tag.id || index}
+                      className="bg-emerald-100 text-emerald-700 text-xs px-3 py-1 rounded-full font-medium"
+                    >
+                      #{tag.name}
+                    </span>
+                  );
+                })}
             </div>
             <div className="text-xs text-gray-500 mt-2">
               Asked {moment(q.createdAt).fromNow()}

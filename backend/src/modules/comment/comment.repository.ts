@@ -1,12 +1,10 @@
-import sequelize from "@/config/dbConfig";
-import { Comment } from "@/model/Comment.model";
+import db from "@/model";
 import { BaseRepository } from "@/repository/base.repository";
-import { ModelStatic } from "sequelize";
 
-const CommentModel = sequelize.models.Comment as ModelStatic<Comment>;
-class CommentRepository extends BaseRepository<Comment> {
+
+class CommentRepository extends BaseRepository<InstanceType<typeof db.Comment>> {
   constructor() {
-    super(CommentModel);
+    super(db.Comment);
   }
 
   async createComment(

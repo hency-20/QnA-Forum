@@ -1,4 +1,3 @@
-import { successResponse } from "@/utils/response";
 import voteRepository from "./vote.repository";
 import { VoteValues } from "./vote.type";
 

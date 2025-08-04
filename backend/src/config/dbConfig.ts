@@ -1,6 +1,6 @@
 import { Sequelize } from "sequelize-typescript";
 import config from "@/config/config";
-import { models } from "@/model";
+// import { models } from "@/model";
 
 const dbConfig = config.development;
 
@@ -17,7 +17,7 @@ const sequelize = new Sequelize(
       idle: 10000,
       acquire: 30000,
     },
-    models,
+    models: ['User','Answer','Question','Profile','QuestionTag','Role','Tags','Vote','Comment']
   }
 );
 console.log(sequelize.models, "models");

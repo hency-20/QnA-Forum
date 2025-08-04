@@ -2,10 +2,12 @@ import { CustomRequest } from "@/types/CustomRequest";
 import { errorResponse, successResponse } from "@/utils/response";
 import { Request, Response } from "express";
 import questionService from "./question.service";
+import { io } from "@/server";
 
 class QuestionController {
   async createQuestion(req: CustomRequest, res: Response) {
     try {
+     
       const { title, description, tags } = req.body;
       const userId = req.user?.id;
 
@@ -19,6 +21,7 @@ class QuestionController {
         tags,
         userId,
       });
+      io.emit("new-question", question);
 
       successResponse(res, question, "Question Created Successfully");
     } catch (err) {

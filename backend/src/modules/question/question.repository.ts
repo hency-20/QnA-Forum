@@ -1,15 +1,13 @@
 import sequelize from "@/config/dbConfig";
-import { Question } from "@/model/Question.model";
-import { Tag } from "@/model/Tags.model";
+import db from "@/model";
 import { BaseRepository } from "@/repository/base.repository";
-import { ModelStatic, Sequelize, Transaction } from "sequelize";
+import { Transaction } from "sequelize";
 
-const QuestionModel = sequelize.models.Question as ModelStatic<Question>;
-const TagModel = sequelize.models.Tag as ModelStatic<Tag>;
-
-class QuestionRepository extends BaseRepository<Question> {
+class QuestionRepository extends BaseRepository<
+  InstanceType<typeof db.Question>
+> {
   constructor() {
-    super(QuestionModel);
+    super(db.Question);
   }
 
   async createQuestion(
@@ -23,7 +21,7 @@ class QuestionRepository extends BaseRepository<Question> {
       { title, description, user_id },
       { transaction }
     );
-    const tagRepo = new BaseRepository<Tag>(TagModel);
+    const tagRepo = new BaseRepository<InstanceType<typeof db.Tag>>(db.Tag);
     const existingTags = await tagRepo.findAll({
       where: { name: tagNames },
       transaction,
@@ -65,32 +63,32 @@ class QuestionRepository extends BaseRepository<Question> {
       attributes: { exclude: ["updatedAt", "deletedAt"] },
       include: [
         {
-          model: sequelize.models.User,
+          model: db.User,
           attributes: ["id", "name"],
         },
         {
-          model: sequelize.models.Answer,
+          model: db.Answer,
           attributes: { exclude: ["updatedAt", "deletedAt"] },
           include: [
             {
-              model: sequelize.models.User,
+              model: db.User,
               attributes: ["id", "name"],
             },
             {
-              model: sequelize.models.Comment,
+              model: db.Comment,
               attributes: { exclude: ["updatedAt", "deletedAt"] },
               where: { comment_type: "answer" },
               required: false,
             },
             {
-              model: sequelize.models.Vote,
+              model: db.Vote,
               attributes: { exclude: ["updatedAt", "deletedAt"] },
               required: false,
             },
           ],
         },
         {
-          model: sequelize.models.Comment,
+          model: db.Comment,
           attributes: { exclude: ["updatedAt", "deletedAt"] },
           where: {
             comment_type: "question",
@@ -98,19 +96,17 @@ class QuestionRepository extends BaseRepository<Question> {
           required: false,
         },
         {
-          model: sequelize.models.Tag,
+          model: db.Tag,
           attributes: { exclude: ["updatedAt", "deletedAt"] },
           through: { attributes: [] },
         },
         {
-          model: sequelize.models.Vote,
+          model: db.Vote,
           attributes: { exclude: ["updatedAt", "deletedAt"] },
           required: false,
         },
       ],
     });
-
-    
   }
 }
 

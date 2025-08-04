@@ -17,7 +17,7 @@ export type RoutesType = {
     | "DEFAULT"
     | "REGISTER"
     | "LOGIN"
-    | "HOME"
+    | "HOME"  
     | "ASK_QUESTION"
     | "QUESTIONS"
     | "QUESTIONINFO"

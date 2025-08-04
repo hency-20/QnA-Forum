@@ -1,6 +1,7 @@
 import { useSelector } from "react-redux";
 import { currentUser } from "@/redux/ducks/user";
 import Layout from "@/components/Layout";
+import AdminLayout from "@/components/AdminLayout";
 
 const LayoutWrapper = ({
   children,
@@ -12,8 +13,8 @@ const LayoutWrapper = ({
   const { role } = useSelector(currentUser);
 
   if (allowedRoles?.includes("admin") && role === "admin") {
-    return <>{children}</>;
-  }
+    return <AdminLayout>{children}</AdminLayout>;
+  }  
 
   return <Layout>{children}</Layout>;
 };

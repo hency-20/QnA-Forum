@@ -1,4 +1,4 @@
-import { CreateOptions, FindOptions, ModelStatic, UpdateOptions } from "sequelize";
+import { CountOptions, CreateOptions, FindOptions, ModelStatic, UpdateOptions } from "sequelize";
 import { Model } from "sequelize-typescript";
 
 export class BaseRepository<T extends Model>{
@@ -26,5 +26,9 @@ export class BaseRepository<T extends Model>{
 
      async findByPk(id: number | string, options?: FindOptions<T>) {
     return this.model.findByPk(id, options);
+  }
+
+  async count(options?: CountOptions<T>) {
+    return this.model.count(options);
   }
 }

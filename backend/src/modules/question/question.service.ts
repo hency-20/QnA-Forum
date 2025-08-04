@@ -1,6 +1,8 @@
 import sequelize from "@/config/dbConfig";
 import { CreateQuestionInput } from "@/modules/question/question.type";
 import questionRepository from "./question.repository";
+import { Vote } from "@/model/Vote.model";
+import { Answer } from "@/model/Answer.model";
 
 class QuestionService {
   async createQuestion(data: CreateQuestionInput) {
@@ -33,7 +35,7 @@ class QuestionService {
       return null;
     }
 
-    const questionVotes = question.votes || [];
+    const questionVotes = question.votes as Vote[] || [];
     const upQ = questionVotes.filter((v) => v.vote_type == "up").length;
 
     const downQ = questionVotes.filter((v) => v.vote_type == "down").length;
@@ -43,7 +45,7 @@ class QuestionService {
     const currentQVote = questionVotes.find((v) => v.user_id === userId);
     question.setDataValue("current_vote", currentQVote?.vote_type ?? null);
 
-    question.answers?.forEach((answer) => {
+   ( question.answers as Answer[])?.forEach((answer) => {
       const answerVotes = answer.votes || [];
       const upQ = answerVotes.filter((v) => v.vote_type == "up").length;
       const downQ = answerVotes.filter((v) => v.vote_type == "down").length;

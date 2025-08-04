@@ -5,6 +5,8 @@ import type { QuestionWithTags } from "@/types";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import moment from "moment";
+import socket from "@/socket";
+
 import {
   Lightbulb,
   MessageSquare,
@@ -18,18 +20,26 @@ const Home = () => {
   const navigate = useNavigate();
   const [questions, setQuestions] = useState<QuestionWithTags[]>([]);
 
-const user = useSelector(currentUser)
+  const user = useSelector(currentUser);
   useEffect(() => {
     listQuestions()
       .then((res) => setQuestions(res))
       .catch((err) => console.error("Error loading questions:", err));
+
+    socket.on("new-question", (newQuestion) => {
+      setQuestions((prev) => [newQuestion, ...prev]);
+    });
+
+    return () => {
+      socket.off("new-question");
+    };
   }, []);
 
   return (
     <div className="space-y-8 px-4">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold text-emerald-700 mb-1">
+          <h1 className="text-3xl font-bold  mb-1">
             🚀 Welcome back, {user.name}
           </h1>
           <p className="text-gray-500 text-sm">
@@ -64,7 +74,7 @@ const user = useSelector(currentUser)
       </div>
 
       <div>
-        <h2 className="text-xl font-semibold text-emerald-700 mb-4">
+        <h2 className="text-xl font-semibold text-emerald-900 mb-4">
           📚 Interesting Posts For You
         </h2>
         <ul className="space-y-4">
@@ -84,14 +94,18 @@ const user = useSelector(currentUser)
                 dangerouslySetInnerHTML={{ __html: q.description }}
               />
               <div className="flex gap-2 flex-wrap mt-3">
-                {q.tags.map((tag) => (
-                  <span
-                    key={tag.id}
-                    className="bg-emerald-100 text-emerald-700 text-xs px-3 py-1 rounded-full font-medium"
-                  >
-                    #{tag.name}
-                  </span>
-                ))}
+                {Array.isArray(q.tags) &&
+                  q.tags.map((tag, index) => {
+                    if (!tag || typeof tag.name !== "string") return null;
+                    return (
+                      <span
+                        key={tag.id || index}
+                        className="bg-emerald-100 text-emerald-700 text-xs px-3 py-1 rounded-full font-medium"
+                      >
+                        #{tag.name}
+                      </span>
+                    );
+                  })}
               </div>
               <div className="text-xs text-gray-400 mt-2">
                 Asked {moment(q.createdAt).fromNow()}

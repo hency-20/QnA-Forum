@@ -22,7 +22,7 @@ const CommentList = ({ parentType, parentId, comments }: Props) => {
       comment_type: parentType,
       comment_id: parentId,
     };
-    console.log(payload);
+   
     await postComment(payload);
 
     reset();
@@ -30,7 +30,7 @@ const CommentList = ({ parentType, parentId, comments }: Props) => {
   return (
     <div className="mt-4 pl-4 border-l-2 border-emerald-300">
       <div className="space-y-2 mb-3">
-        {comments.map((c) => (
+        {comments?.map((c) => (
           <div
             key={c.id}
             className="bg-emerald-100 text-emerald-800 text-sm px-3 py-2 rounded-md shadow-sm"

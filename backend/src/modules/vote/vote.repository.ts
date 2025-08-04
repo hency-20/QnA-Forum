@@ -1,12 +1,9 @@
-import sequelize from "@/config/dbConfig";
-import { Vote } from "@/model/Vote.model";
+import db from "@/model";
 import { BaseRepository } from "@/repository/base.repository";
-import { ModelStatic } from "sequelize";
 
-const VoteModel = sequelize.models.Vote as ModelStatic<Vote>;
-class VoteRepository extends BaseRepository<Vote>{
+class VoteRepository extends BaseRepository<InstanceType<typeof db.User>> {
   constructor() {
-    super(VoteModel);
+    super(db.Vote);
   }
 }
 

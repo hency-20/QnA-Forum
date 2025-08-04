@@ -2,6 +2,7 @@ import { CustomRequest } from "@/types/CustomRequest";
 import { errorResponse, successResponse } from "@/utils/response";
 import { Request, Response } from "express";
 import userService from "./user.service";
+import { io } from "@/server";
 class UserController {
   async getUser(req: CustomRequest, res: Response) {
     try {
@@ -50,6 +51,8 @@ class UserController {
         return errorResponse(res, "Unauthorized", "User not logged in", 401);
       }
       const result = await userService.closeQuestion(userId, questionId);
+
+      io.emit("close-question", {questionId});
       return successResponse(res, result, "Question closed successfully");
     } catch (err) {
       errorResponse(res, err, "Failed to close question");

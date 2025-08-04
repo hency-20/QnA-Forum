@@ -2,7 +2,7 @@ import { Worker } from "bullmq";
 import { redisConnection } from "@/jobs/redisConnection";
 import { sendAnswerNotification } from "@/utils/mailer";
 
-export const emailWorker = new Worker(
+ new Worker(
   "email-queue",
   async job => {
     const { to, questionTitle, answerContent, answeredBy } = job.data;

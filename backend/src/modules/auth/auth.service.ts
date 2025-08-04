@@ -2,9 +2,10 @@ import { Login, User } from "@/modules/auth/auth.type";
 import authRepository from "@/modules/auth/auth.repository";
 import sequelize from "@/config/dbConfig";
 import { comparePassword, generateToken, hashPassword } from "@/utils";
-import { Role } from "@/model/Role.model";
+
 import dotenv from "dotenv";
-import { Profile } from "@/model/Profile.model";
+import  db  from "@/model";
+
 dotenv.config();
 
 class AuthService {
@@ -16,7 +17,7 @@ class AuthService {
         throw new Error("Email already exists");
       }
 
-      const userRole = await Role.findOne({ where: { name: "user" } });
+      const userRole = await db.Role.findOne({ where: { name: "user" } });
 
       if (!userRole) {
         throw new Error("User role not found");
@@ -28,7 +29,7 @@ class AuthService {
 
       const user = await authRepository.create(data, { transaction });
 
-      await sequelize.models.Profile.create(
+      await db.Profile.create(
         {
           user_id: user.id,
           img_url: process.env.DEFAULT_PROFILE_IMAGE,
@@ -48,8 +49,8 @@ class AuthService {
 
   async login(data: Login) {
     const user = await authRepository.findByEmail(data.email, {
-      include: [{ model: Role, attributes: ["name"] },{
-        model: Profile, attributes: ["img_url"]
+      include: [{ model: db.Role, attributes: ["name"] },{
+        model: db.Profile, attributes: ["img_url"]
       }],
     });
   

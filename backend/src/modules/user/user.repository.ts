@@ -1,14 +1,10 @@
-import sequelize from "@/config/dbConfig";
-import { User } from "@/model/User.model";
+import db from "@/model";
 import { BaseRepository } from "@/repository/base.repository";
-import { ModelStatic } from "sequelize";
 
-const UserModel = sequelize.models.User as ModelStatic<User>;
-
-class UserRepository extends BaseRepository<User>{
-    constructor(){
-        super(UserModel)
-    }
+class UserRepository extends BaseRepository<InstanceType<typeof db.User>> {
+  constructor() {
+    super(db.User);
+  }
 }
 
 export default new UserRepository();
