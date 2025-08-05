@@ -2,6 +2,7 @@ import { CustomRequest } from "@/types/CustomRequest";
 import { errorResponse, successResponse } from "@/utils/response";
 import { Response } from "express";
 import commentService from "./comment.service";
+import { io } from "@/server";
 
 class CommentController {
   async createComment(req: CustomRequest, res: Response) {
@@ -19,6 +20,9 @@ class CommentController {
         comment_type,
         content,
       });
+
+      const room = `${comment_type}-${comment_id}`;
+      io.to(room).emit("new-comment", comment);
       return successResponse(res, comment, "Comment added successfully");
     } catch (error) {
       errorResponse(res, error, "Internal server error");

@@ -10,6 +10,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "@/constant/routesPath";
 
+
 const Login = () => {
   const navigate = useNavigate();
   const {
@@ -30,7 +31,8 @@ const Login = () => {
         img,
         isLoggedIn: true,
       });
-      console.log("Login Success:", result);
+    
+     
        if(role == "user"){navigate(ROUTES.HOME.path);}else{
         navigate(ROUTES.ADMINDASH.path)
       }

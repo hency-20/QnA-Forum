@@ -13,15 +13,16 @@ const Profile = () => {
       try {
         const response = await getUser();
         const { name, profile } = response.data;
-        console.log(name, profile, "user data");
-
+       
         setProfileData({
           name,
           bio: profile.bio || "",
           img_url: profile.img_url,
         });
+       
       } catch (err) {
         console.error("Failed to load profile", err);
+        
       }
     };
     fetchProfile();

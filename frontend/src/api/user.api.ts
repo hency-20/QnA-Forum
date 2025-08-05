@@ -20,6 +20,12 @@ export interface MyQuestion {
   createdAt: string;
 }
 
+export interface State{
+   totalQuestions: number,
+  totalAnswers: number,
+  totalComments: number,
+}
+
 export const getUser = async () => {
   const response = await getApi<{ data: UserProfile }>("/profile", {
     withCredentials: true,
@@ -56,4 +62,15 @@ export const closeQuestion = async (id: string) => {
 return patchApi(`/close/${id}`, null, {
     withCredentials: true,
   });
+}
+
+export const getMyStates = async() =>{
+  const response = await getApi<{data: State}>("/states", {
+    withCredentials: true
+  })
+
+  
+  console.log(response.data, "states");
+  return response.data.data;
+  
 }

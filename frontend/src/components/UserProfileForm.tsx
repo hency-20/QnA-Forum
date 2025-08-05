@@ -2,6 +2,7 @@ import { postUser } from "@/api/user.api";
 import Button from "@/common/Button";
 import Input from "@/common/Input";
 import type { Profile } from "@/types";
+import { showError, showSuccess } from "@/utils/toast.util";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -27,10 +28,11 @@ const UserProfileForm = ({
     if (data.bio) formData.append("bio", data.bio);
     if (data.img_url?.[0]) formData.append("img_url", data.img_url[0]);
     try {
-      const res = await postUser(formData);
-      console.log(res);
+      await postUser(formData);
+      showSuccess("Profile Updated Successfull!");
     } catch (error) {
       console.error("Update failed:", error);
+      showError("Failed to update profile");
     }
   };
   return (

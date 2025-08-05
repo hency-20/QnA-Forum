@@ -6,12 +6,14 @@ import Input from '@/common/Input';
 import Button from '@/common/Button';
 import { addQuestion } from '@/api/question.api';
 import { Sparkles } from 'lucide-react';
+import { showSuccess, showWarning } from '@/utils/toast.util';
 
 export default function AskQuestionForm() {
   const {
     register,
     handleSubmit,
     control,
+    reset,
     setValue,
     watch,
     formState: { errors },
@@ -45,11 +47,12 @@ export default function AskQuestionForm() {
 
   const onSubmit = async (data: AskQuestionFormValues) => {
     if (data.tags.length === 0) {
-      alert('Please add at least one tag');
+      showWarning("Please add at least one tag");
       return;
     }
     await addQuestion(data);
-    console.log('Submitted:', data);
+    showSuccess("Your question has been posted!")
+    reset();
   };
 
   return (

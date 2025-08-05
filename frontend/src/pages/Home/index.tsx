@@ -15,16 +15,26 @@ import {
 } from "lucide-react";
 import { useSelector } from "react-redux";
 import { currentUser } from "@/redux/ducks/user";
+import { getMyStates } from "@/api/user.api";
 
 const Home = () => {
   const navigate = useNavigate();
   const [questions, setQuestions] = useState<QuestionWithTags[]>([]);
+  const [states, setStates] = useState({
+    totalQuestions: 0,
+  totalAnswers: 0,
+  totalComments: 0,
+  });
 
   const user = useSelector(currentUser);
   useEffect(() => {
     listQuestions()
       .then((res) => setQuestions(res))
       .catch((err) => console.error("Error loading questions:", err));
+
+      getMyStates()
+      .then((res) => setStates(res))
+       .catch((err) => console.error("Error loading states:", err));
 
     socket.on("new-question", (newQuestion) => {
       setQuestions((prev) => [newQuestion, ...prev]);
@@ -59,17 +69,17 @@ const Home = () => {
         <div className="p-5 rounded-2xl bg-white shadow hover:shadow-md transition text-center">
           <FileQuestion className="mx-auto mb-2 text-emerald-600" />
           <h3 className="text-sm text-gray-500">Total Questions</h3>
-          <p className="text-2xl font-semibold text-gray-800">–</p>
+          <p className="text-2xl font-semibold text-gray-800">{states.totalQuestions}</p>
         </div>
         <div className="p-5 rounded-2xl bg-white shadow hover:shadow-md transition text-center">
           <MessageSquare className="mx-auto mb-2 text-emerald-600" />
           <h3 className="text-sm text-gray-500">Total Answers</h3>
-          <p className="text-2xl font-semibold text-gray-800">–</p>
+          <p className="text-2xl font-semibold text-gray-800">{states.totalAnswers}</p>
         </div>
         <div className="p-5 rounded-2xl bg-white shadow hover:shadow-md transition text-center">
           <Lightbulb className="mx-auto mb-2 text-emerald-600" />
           <h3 className="text-sm text-gray-500">Total Comments</h3>
-          <p className="text-2xl font-semibold text-gray-800">–</p>
+          <p className="text-2xl font-semibold text-gray-800">{states.totalComments}</p>
         </div>
       </div>
 

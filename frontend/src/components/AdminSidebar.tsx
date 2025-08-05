@@ -2,7 +2,6 @@ import Button from '@/common/Button';
 import { ROUTES } from '@/constant/routesPath';
 import { dispatchClearUser } from '@/redux/dispatch/user.dispatch';
 import clsx from 'clsx';
-import React from 'react'
 import { NavLink, useNavigate } from 'react-router-dom';
 
 interface MenuItems {
@@ -15,14 +14,15 @@ const menuItems: MenuItems[] = [
     label: "Home",
     path: ROUTES.ADMINDASH.path,
   },
-//   {
-//     label: "Questions",
-//     path: ROUTES.QUESTIONS.path,
-//   },
-//   {
-//     label: "Activity",
-//     path: ROUTES.ACTIVITY.path,
-//   },
+  {
+    label: "Users",
+    path: ROUTES.USERS.path,
+  },
+  {
+    label: "Questions",
+    path: ROUTES.QUESTIONS.path
+  }
+  
 ];
 
 const AdminSidebar = () => {

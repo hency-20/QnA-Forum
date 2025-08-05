@@ -29,7 +29,12 @@ const QuestionDetailPage = () => {
     if (!id) return;
     socket.emit("join-room", `question-${id}`);
     questionData(id)
-      .then((res) => setQuestion(res))
+      .then((res) => {setQuestion(res);
+
+          res.answers.forEach((ans) => {
+        socket.emit("join-room", `answer-${ans.id}`);
+      });
+      })
       .catch(console.error);
 
     socket.on("new-answer", (newAnswer) => {
@@ -38,9 +43,68 @@ const QuestionDetailPage = () => {
       );
     });
 
+      socket.on("new-comment", (comment) => {
+    setQuestion((prev) => {
+      if (!prev) return prev;
+
+      if (comment.comment_type === "question" && comment.comment_id === prev.id) {
+        return {
+          ...prev,
+          comments: [...prev.comments, comment],
+        };
+      }
+
+      if (comment.comment_type === "answer") {
+        const updatedAnswers = prev.answers.map((ans) =>
+          ans.id === comment.comment_id
+            ? { ...ans, comments: [...ans.comments, comment] }
+            : ans
+        );
+
+        return { ...prev, answers: updatedAnswers };
+      }
+
+      return prev;
+    });
+  });
+
+    socket.on("vote-update", (voteData) => {
+    setQuestion((prev) => {
+      if (!prev) return prev;
+
+      if (voteData.votable_type === "question" && voteData.id === prev.id) {
+        return {
+          ...prev,
+          upvotes: voteData.upvotes,
+          downvotes: voteData.downvotes,
+          current_vote: voteData.current_vote,
+        };
+      }
+
+      if (voteData.votable_type === "answer") {
+        const updatedAnswers = prev.answers.map((ans) =>
+          ans.id === voteData.id
+            ? {
+                ...ans,
+                upvotes: voteData.upvotes,
+                downvotes: voteData.downvotes,
+                current_vote: voteData.current_vote,
+              }
+            : ans
+        );
+
+        return { ...prev, answers: updatedAnswers };
+      }
+
+      return prev;
+    });
+  });
+
     return () => {
       socket.emit("leave-room", `question-${id}`);
       socket.off("new-answer");
+      socket.off("new-comment"); 
+      socket.off("vote-update"); 
     };
   }, [id]);
 

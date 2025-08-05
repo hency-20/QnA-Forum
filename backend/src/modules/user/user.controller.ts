@@ -52,7 +52,7 @@ class UserController {
       }
       const result = await userService.closeQuestion(userId, questionId);
 
-      io.emit("close-question", {questionId});
+      io.emit("close-question", { questionId });
       return successResponse(res, result, "Question closed successfully");
     } catch (err) {
       errorResponse(res, err, "Failed to close question");
@@ -71,6 +71,19 @@ class UserController {
       return successResponse(res, question, "Fetched your questions");
     } catch (err) {
       return errorResponse(res, err, "Failed to fetch your questions");
+    }
+  }
+
+  async getDashboardStates(req: CustomRequest, res: Response) {
+    try {
+      const user_id = req.user?.id;
+      if (!user_id) {
+        return errorResponse(res, "Unauthorized", "User not logged in", 401);
+      }
+      const data = await userService.getDashboardStates(user_id);
+      return successResponse(res, data, "dashboard state fetched");
+    } catch (err) {
+      errorResponse(res, err, "Error getting dashboard stats");
     }
   }
 }

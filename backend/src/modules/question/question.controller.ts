@@ -7,12 +7,16 @@ import { io } from "@/server";
 class QuestionController {
   async createQuestion(req: CustomRequest, res: Response) {
     try {
-     
       const { title, description, tags } = req.body;
       const userId = req.user?.id;
 
       if (!userId) {
-        return errorResponse(res, "Unauthorized user", "User not logged in", 401);
+        return errorResponse(
+          res,
+          "Unauthorized user",
+          "User not logged in",
+          401
+        );
       }
 
       const question = await questionService.createQuestion({
@@ -41,15 +45,37 @@ class QuestionController {
   async getQuestionDetails(req: CustomRequest, res: Response) {
     try {
       const { id } = req.params;
-        const userId = req.user?.id;
+      const userId = req.user?.id;
 
       if (!userId) {
-        return errorResponse(res, "Unauthorized user", "User not logged in", 401);
+        return errorResponse(
+          res,
+          "Unauthorized user",
+          "User not logged in",
+          401
+        );
       }
       const question = await questionService.getQuestionDetails(id, userId);
       successResponse(res, question, "Question fetched successfully!");
     } catch (error) {
       errorResponse(res, error, "error in fetch question");
+    }
+  }
+
+  async searchResult(req: Request, res: Response) {
+    try {
+      const query = req.query.q;
+
+      if (typeof query !== "string") {
+        return errorResponse(res, null, "Invalid query");
+      }
+
+      const result = await questionService.search(query);
+     
+
+      successResponse(res, result, "Question fetched successfully!");
+    } catch (err) {
+      errorResponse(res, err, "error in search question");
     }
   }
 }

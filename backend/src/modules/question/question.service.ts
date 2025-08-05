@@ -3,6 +3,8 @@ import { CreateQuestionInput } from "@/modules/question/question.type";
 import questionRepository from "./question.repository";
 import { Vote } from "@/model/Vote.model";
 import { Answer } from "@/model/Answer.model";
+import { Op } from "sequelize";
+import db from "@/model";
 
 class QuestionService {
   async createQuestion(data: CreateQuestionInput) {
@@ -35,7 +37,7 @@ class QuestionService {
       return null;
     }
 
-    const questionVotes = question.votes as Vote[] || [];
+    const questionVotes = (question.votes as Vote[]) || [];
     const upQ = questionVotes.filter((v) => v.vote_type == "up").length;
 
     const downQ = questionVotes.filter((v) => v.vote_type == "down").length;
@@ -45,18 +47,40 @@ class QuestionService {
     const currentQVote = questionVotes.find((v) => v.user_id === userId);
     question.setDataValue("current_vote", currentQVote?.vote_type ?? null);
 
-   ( question.answers as Answer[])?.forEach((answer) => {
+    (question.answers as Answer[])?.forEach((answer) => {
       const answerVotes = answer.votes || [];
-      const upQ = answerVotes.filter((v) => v.vote_type == "up").length;
-      const downQ = answerVotes.filter((v) => v.vote_type == "down").length;
-      answer.setDataValue("upvotes", upQ);
-      answer.setDataValue("downvotes", downQ);
+      const upA = answerVotes.filter((v) => v.vote_type == "up").length;
+      const downA = answerVotes.filter((v) => v.vote_type == "down").length;
+      answer.setDataValue("upvotes", upA);
+      answer.setDataValue("downvotes", downA);
 
       const currentQVote = answerVotes.find((v) => v.user_id === userId);
       answer.setDataValue("current_vote", currentQVote?.vote_type ?? null);
     });
 
     return question;
+  }
+
+  async search(query: string | undefined) {
+    if (!query) return [];
+
+    return await questionRepository.findAll({
+      where: {
+        [Op.or]: [
+          { title: { [Op.iLike]: `%${query}%` } },
+          { description: { [Op.iLike]: `%${query}%` } },
+        ],
+      },
+      include: [
+        {
+          model: db.Tag,
+          where: {
+            name: { [Op.iLike]: `%${query}%` },
+          },
+          required: false,
+        },
+      ],
+    });
   }
 }
 

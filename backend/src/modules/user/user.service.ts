@@ -63,6 +63,20 @@ class UserRepository {
       order: [["created_at", "DESC"]]
     })
   }
+
+  async getDashboardStates(user_id: string){
+    const [questions, answers, comments] = await Promise.all([
+      db.Question.count({where: {user_id}}),
+      db.Answer.count({where: {user_id}}),
+      db.Comment.count({where: {user_id}}),
+    ])
+
+    return {
+    totalQuestions: questions,
+    totalAnswers: answers,
+    totalComments: comments
+  };
+  }
 }
 
 export default new UserRepository();

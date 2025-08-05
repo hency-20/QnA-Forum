@@ -14,14 +14,14 @@ router.post(
 router.get(
   "/questions",
   authenticate,
-  isUser,
   questionController.getAllQuestions
 );
 router.get(
   "/questions/:id",
   authenticate,
-  isUser,
   questionController.getQuestionDetails
 );
+
+router.get("/search", authenticate, isUser, questionController.searchResult);
 
 export default router;

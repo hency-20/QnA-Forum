@@ -22,6 +22,10 @@ const menuItems: MenuItems[] = [
     label: "Activity",
     path: ROUTES.ACTIVITY.path,
   },
+  {
+    label: "Profile",
+    path: ROUTES.USER_PROFILE.path
+  }
 ];
 
 const Sidebar = () => {

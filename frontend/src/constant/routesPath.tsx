@@ -10,7 +10,9 @@ const Questions = lazy(() => import("@/pages/Question"));
 const QuestionInfo = lazy(() => import("../pages/QuestionDetailPage"));
 const UserProfile = lazy(() => import("../pages/UserProfile"));
 const Activity = lazy(() => import("../pages/Activity"));
-const AdminDash = lazy(() => import("../pages/Admin"))
+const AdminDash = lazy(() => import("../pages/Admin"));
+const SearchPage = lazy(() => import("../pages/SearchPage"));
+const Users = lazy(() => import("../pages/Users"))
 
 export type RoutesType = {
   [key in
@@ -22,7 +24,9 @@ export type RoutesType = {
     | "QUESTIONS"
     | "QUESTIONINFO"
     | "USER_PROFILE"
-    | "ACTIVITY" | "ADMINDASH"]: {
+    | "SEARCH"
+    | "ACTIVITY" | "ADMINDASH"
+  | "USERS"]: {
     path: string;
 
     routeType: "public" | "authenticate" | "un-authenticate";
@@ -60,6 +64,12 @@ export const ROUTES: RoutesType = {
     allowedRoles: ["user"],
     element: <Home />,
   },
+  SEARCH: {
+ path: "/search",
+    routeType: "authenticate",
+    allowedRoles: ["user"],
+    element: <SearchPage />,
+  },
   ASK_QUESTION: {
     path: "/ask-question",
     routeType: "authenticate",
@@ -75,13 +85,13 @@ export const ROUTES: RoutesType = {
   QUESTIONS: {
     path: "/questions",
     routeType: "authenticate",
-    allowedRoles: ["user"],
+    allowedRoles: ["user", "admin"],
     element: <Questions />,
   },
   QUESTIONINFO: {
     path: "/questions/:id",
     routeType: "authenticate",
-    allowedRoles: ["user"],
+    allowedRoles: ["user", "admin"],
     element: <QuestionInfo />,
     navigatePath: (id: string) => `/questions/${id}`,
   },
@@ -96,6 +106,12 @@ export const ROUTES: RoutesType = {
     routeType: "authenticate",
     allowedRoles: ["admin"],
     element: <AdminDash />,
+  },
+  USERS: {
+     path: "/users",
+    routeType: "authenticate",
+    allowedRoles: ["admin"],
+    element: <Users />,
   }
 
 } as const;

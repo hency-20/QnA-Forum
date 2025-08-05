@@ -9,6 +9,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { ROUTES } from "@/constant/routesPath";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { signupSchema } from "@/schema/signUpSchema";
+import { showError, showSuccess } from "@/utils/toast.util";
+
 
 const Register = () => {
   const navigate = useNavigate();
@@ -20,10 +22,12 @@ const Register = () => {
 
   const onSubmit = async (data: Signup) => {
     try {
-      const result = await signupUser(data);
-      console.log("Signup Success:", result);
+     await signupUser(data);
+     showSuccess("Signup Successfull")
+    
       navigate(ROUTES.LOGIN.path);
     } catch (error) {
+      showError("Signup error")
       console.error("Signup Error:", error);
     }
   };

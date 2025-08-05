@@ -1,5 +1,4 @@
 import Button from "@/common/Button";
-import React from "react";
 import { LuArrowBigUp, LuArrowBigDown } from "react-icons/lu";
 
 interface VoteProps {
@@ -11,7 +10,7 @@ interface VoteProps {
 
 const VoteButton = ({ upVote, downVote, currentVote, onVote }: VoteProps) => {
   return (
-       <div className="flex flex-col items-center bg-white border border-gray-200 rounded-lg p-3 shadow w-16 text-sm">
+    <div className="flex flex-col items-center bg-white border border-gray-200 rounded-lg p-3 shadow w-16 text-sm">
       <Button
         className={`p-1.5 rounded-full hover:bg-emerald-100 transition ${
           currentVote === "up" ? "text-emerald-600" : "text-gray-400"

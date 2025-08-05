@@ -1,5 +1,6 @@
 import { closeQuestion, getMyQuestions, type MyQuestion } from "@/api/user.api";
 import Button from "@/common/Button";
+import { showError, showSuccess } from "@/utils/toast.util";
 import React, { useEffect, useState } from "react";
 
 const Activity = () => {
@@ -19,8 +20,10 @@ const Activity = () => {
     try {
       setClosingId(id);
       await closeQuestion(id);
+      showSuccess("Question closed succesfully")
     } catch (err) {
       console.error(err);
+      showError("Error in close question")
     }
   };
   useEffect(() => {

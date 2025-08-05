@@ -3,7 +3,6 @@ import { Request, Response } from "express";
 import answerService from "./answer.service";
 import { errorResponse, successResponse } from "@/utils/response";
 import { io } from "@/server";
-import sequelize from "@/config/dbConfig";
 import { Answer } from "@/model/Answer.model";
 import db from "@/model";
 
@@ -44,6 +43,8 @@ class AnswerController {
       const upvotes = votes.filter((v) => v.vote_type === "up").length;
       const downvotes = votes.filter((v) => v.vote_type === "down").length;
       const currentVote = votes.find((v) => v.user_id === userId);
+      console.log("current users vote:", currentVote);
+      
 
       fullAnswer?.setDataValue("upvotes", upvotes);
       fullAnswer?.setDataValue("downvotes", downvotes);
