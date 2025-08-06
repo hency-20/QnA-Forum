@@ -1,5 +1,5 @@
 import { CustomRequest } from "@/types/CustomRequest";
-import { Request, Response } from "express";
+import {  Response } from "express";
 import answerService from "./answer.service";
 import { errorResponse, successResponse } from "@/utils/response";
 import { io } from "@/server";

@@ -68,10 +68,10 @@ export class User extends Model {
   @HasOne(() => Profile)
   profile!: Profile;
 
-  @HasMany(() => Question)
+  @HasMany(() => Question, { foreignKey: "user_id", as: "questions" })
   questions?: Question[];
 
-  @HasMany(() => Answer)
+  @HasMany(() => Answer, { foreignKey: "user_id", as: "answers" })
   answers?: Answer[];
 
   @HasMany(() => Comment)

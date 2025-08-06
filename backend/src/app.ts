@@ -4,7 +4,8 @@ import questionRoutes from "@/modules/question/question.route";
 import answerRoutes from "@/modules/answer/answer.route";
 import commentRoutes from "@/modules/comment/comment.route";
 import voteRoutes from "@/modules/vote/vote.route";
-import userRoutes from "@/modules/user/user.route"
+import userRoutes from "@/modules/user/user.route";
+import adminRoutes from "@/modules/admin/admin.route"
 import cors from "cors";
 import cookieParser from "cookie-parser";
 
@@ -18,5 +19,6 @@ app.use("/api", answerRoutes);
 app.use("/api", commentRoutes);
 app.use("/api", voteRoutes);
 app.use("/api", userRoutes);
+app.use("/api", adminRoutes);
 
 export default app;

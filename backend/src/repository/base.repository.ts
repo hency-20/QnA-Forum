@@ -31,4 +31,9 @@ export class BaseRepository<T extends Model>{
   async count(options?: CountOptions<T>) {
     return this.model.count(options);
   }
+
+  async findAndCountAll(options: FindOptions<T>) {
+  return this.model.findAndCountAll(options);
+}
+
 }

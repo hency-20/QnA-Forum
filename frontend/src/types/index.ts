@@ -103,3 +103,18 @@ export interface TagQ {
   name: string;
   createdAt: string;
 }
+
+export interface RecentUser{
+  id: string,
+  name: string,
+  email: string,
+  createdAt: string
+}
+
+export interface AdminDash{
+  totalUsers: string,
+  totalQuestions: string,
+  totalAnswers: string,
+  closedQuestions: string,
+  recentUsers: RecentUser[]
+}

@@ -46,7 +46,7 @@ export class Answer extends Model {
   })
   content!: string;
 
-  @BelongsTo(() => User)
+  @BelongsTo(() => User, { foreignKey: "user_id", as: "user" })
   user!: User;
 
   @BelongsTo(() => Question)

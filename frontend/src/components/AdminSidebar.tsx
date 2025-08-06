@@ -7,7 +7,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 interface MenuItems {
   label: string;
   path: string;
-}
+}   
 
 const menuItems: MenuItems[] = [
   {
